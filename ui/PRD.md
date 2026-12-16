@@ -426,7 +426,7 @@ The two current boss types are **Memory Devourer** (`boss_mem`) and **Mistweaver
 | --- | --- | --- |
 | Memory Devourer | First scheduled boss at level 5; also the default boss on later five-level milestones without a special override. | Manage corrosive ground, close-range pressure, charges, and summoned enemies that can sustain the boss. |
 | Mistweaver | Level 10, using the zero-based schedule entry `9`. | Navigate reduced visibility, distinguish the boss from illusions, dodge radial shots, and manage mist hazards and repositioning. |
-| Twin Memory Devourers | Level 15, using schedule entry `14`, while the twin encounter is enabled. | Track two independent health pools and prepare for the surviving boss's full heal and enrage. |
+| Twin Memory Devourers | Exclusive Mushroom Domain encounter at level 15, using schedule entry `14`. | Track two independent health pools and prepare for the surviving boss's full heal and enrage. |
 
 Boss spawning is requested in the first wave of a boss stage. Ordinary threat-budget spawning still surrounds the encounter; the boss is not proof of an otherwise empty arena. Spawn placement, population limits, and valid space must allow the scheduled boss to appear. Boss stages currently use the 60-second survival timer described in section 3. Neither mandatory boss defeat nor an immediate boss-kill exit is an approved campaign rule.
 
@@ -476,7 +476,7 @@ Each future enemy needs a role, unlock point, spawn cost, base/scaled stats, AI 
 
 ### 8.3. Memory Devourer twin encounter
 
-Both twins use the same boss class and level scaling, receive their own domain modifiers, and are linked by a shared twin ID and partner reference. Their health pools remain independent. Current presentation queues a camera focus for each and draws two boss bars while both are present.
+Both twins use the same boss class and level scaling, receive their own domain modifiers, and are linked by a shared twin ID and partner reference. Their health pools remain independent. The desktop entrance frames both twins together. Stable I/II markers match their independent health bars. Resuming restores the pair or the surviving twin, including remaining HP, shield, rain thresholds and cooldowns. See [desktop verification](../docs/desktop-20261216.md).
 
 **Survivor enrage — Present:** When one linked boss dies and its partner is still alive, trigger the partner's enrage once. Restore that survivor to its current maximum HP, multiply contact attack by 1.35, add 1 to its speed at the transition, set its cooldown multiplier to 0.65, change its color, append `[ENRAGED]` to its name, and show `ENRAGE!`. The shared phase logic then forces phase 3 and uses an effective HP fraction of zero for rain/charge checks. Outstanding rain thresholds may therefore fire together even though the survivor has just healed to full. A dead partner must not be revived when both bosses die together.
 

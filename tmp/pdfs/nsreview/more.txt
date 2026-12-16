@@ -1,0 +1,11 @@
+Corrosive Outbreak|侵蚀扩散|8 4 11|Explosions spread a weak DoT. Marked victims extend it once.|爆炸传播弱化侵蚀。命中易伤目标时延长一次持续时间。
+Minefield|雷区|10 7 4|Fixed shots trip a nearby spike. An explosive tip adds splash and consumes the spike.|固定炮塔命中可引爆附近一枚地刺。爆裂弹使其造成范围伤害并消耗地刺。
+Compound Growth|复利增长|21 22 20|Save twice for one free refresh. Collect loose coins to shorten the next cycle.|连续两次留有存款获得一次免费刷新。拾取散落金币可缩短下次周期。
+Fortune Vault|财富金库|25 21 22|Protected savings earn capped interest. A coupon converts excess into a one-use discount.|受保护的存款产生有限利息。折扣券可将超额部分转成一次折扣。
+Blood Contract|血契|26 14 16|Pay on time to empower a pulse. Eidolon echoes it once. Default still hurts.|按时还款强化下一轮脉冲。幻灵额外复现一次。保留违约惩罚。
+Orbital Barrage|轨道弹幕|6 2 1|Every fifth orbital shot bounces once. It can later pierce one enemy as well.|环绕炮塔每第五发弹射一次。进阶后该弹还能额外穿透一个敌人。
+Soul Conductor|灵魂导体|16 11 8|Eidolon favors marks. Its marked kills spread a weak DoT once.|幻灵优先攻击易伤目标。击杀该目标时传播一次弱化侵蚀。
+Golden Harvest|黄金收割|20 23 16|Bounties draw in loose coins. Eidolon assists add a small coin drop. No Shards.|结算悬赏时吸引散落金币。幻灵助攻击杀额外掉落少量金币，不掉碎片。
+Eclipse|日蚀|17 16 5|Sunwing lights one target for Eidolon. Blast consumes that light for one focused strike.|曦羽为幻灵点亮一个目标。爆破消耗光印，触发一次集中打击。
+Second Wind|再生之风|17 18 19|After Tideveil heals, Sunwing guards its next target area. Soul Link turns a hit into a small shield.|潮幕治疗后，曦羽守护下一次攻击区域。灵魂链接让一次命中生成小护盾。
+Tripwire|绊索|15 10 1|Dash connects two spikes. A piercing shot crossing the wire triggers both once.|冲刺连接两枚地刺。穿透弹经过绊索时一次触发两枚地刺。

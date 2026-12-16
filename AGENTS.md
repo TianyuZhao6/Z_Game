@@ -22,3 +22,10 @@
 - The user's selection of `5184282` supersedes the earlier `f195ad8` baseline
   and the later fine-branch candidate. Do not reapply those geometry changes
   or asset deletions. Keep the agreed four biome colors above.
+
+## NeuroSurvivor studio · 2026-12-16
+
+- Principle Zero applies to every department. Lead with results. Default to four or fewer concise bullets, five maximum. Flag decisions, risks and blockers. Expand only on Tianyu’s request.
+- Tianyu is Studio Head and Creative Director. Read studio/PROJECT_STATUS.md and the relevant decisions before work. Follow studio/COLLABORATION_PROTOCOL.md. Discussion is the default. Research is read-only. Distinguish proposals from approved execution.
+- A request addressed to Athena, Iris, Lyra, Mnemos, Echo, Atlas, Nyx, Forge, Sentinel or Nova requests that department. See studio/AGENT_DIRECTORY.md. Use only the requested or necessary specialists, on demand. Never recursively delegate to yourself.
+- In a fresh conversation use the named .codex/agents/<role>.toml and agents/<role>/ records. If native delegation is unavailable, disclose this and consult those records directly. Preserve prior decisions and record meaningful handoffs with evidence. Do not assume access to unrelated chats.
