@@ -281,7 +281,7 @@ def install(game):
             if surf is None or self._range_hint_key != key:
                 surf = pygame.Surface((max(8, rx_zone * 2 + 6), max(8, ry_zone * 2 + 6)), pygame.SRCALPHA)
                 rect = surf.get_rect()
-                pygame.draw.ellipse(surf, (100, 120, 150, min(255, bucket * 12)), rect.inflate(-2, -2), width=2)
+                pygame.draw.ellipse(surf, (115, 217, 255, min(255, bucket * 18)), rect.inflate(-2, -2), width=2)
                 self._range_hint_surface = surf
                 self._range_hint_key = key
             screen.blit(surf, (int(cx - surf.get_width() * 0.5), int(cy - surf.get_height() * 0.5)))
@@ -465,7 +465,11 @@ def install(game):
                     ),
                 )
                 return
-            self._draw_to_surface(screen, cx, cy)
+            if not game.IS_WEB:
+                from zgame.domain_art import cyclone
+                cyclone(screen, cx, cy, self, game.TORNADO_FUNNEL_HEIGHT)
+            else:
+                self._draw_to_surface(screen, cx, cy)
 
     game.__dict__.update({"GridBuckets": GridBuckets, "SpatialHash": SpatialHash, "TornadoEntity": TornadoEntity})
     return SpatialHash, TornadoEntity
