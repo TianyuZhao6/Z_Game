@@ -270,7 +270,8 @@ def install(game):
         hard = {
             (gx, gy)
             for (gx, gy), ob in obstacles.items()
-            if getattr(ob, "type", "") in ("Indestructible", "MainBlock")
+            if (getattr(ob, "type", "") in ("Indestructible", "MainBlock") if game.IS_WEB
+                else not getattr(ob, "nonblocking", False) and getattr(ob, "type", "") != "Destructible")
         }
         blocked = set(hard)
         if pad > 0:
