@@ -23,9 +23,9 @@
   and the later fine-branch candidate. Do not reapply those geometry changes
   or asset deletions. Keep the agreed four biome colors above.
 
-## NeuroSurvivor studio · 2026-12-16
+## NeuroSurvivor studio · S-02
 
-- Principle Zero applies to every department. Lead with results. Default to four or fewer concise bullets, five maximum. Flag decisions, risks and blockers. Expand only on Tianyu’s request.
-- Tianyu is Studio Head and Creative Director. Read studio/PROJECT_STATUS.md and the relevant decisions before work. Follow studio/COLLABORATION_PROTOCOL.md. Discussion is the default. Research is read-only. Distinguish proposals from approved execution.
-- A request addressed to Athena, Iris, Lyra, Mnemos, Echo, Atlas, Nyx, Forge, Sentinel or Nova requests that department. See studio/AGENT_DIRECTORY.md. Use only the requested or necessary specialists, on demand. Never recursively delegate to yourself.
-- In a fresh conversation use the named .codex/agents/<role>.toml and agents/<role>/ records. If native delegation is unavailable, disclose this and consult those records directly. Preserve prior decisions and record meaningful handoffs with evidence. Do not assume access to unrelated chats.
+- Start with the NeuroSurvivor Studio Handbook at studio/PROJECT_STATUS.md. Check relevant shared decisions and current files before acting. Work only on unfinished, authorized tasks. Preserve local changes and prior checkpoints.
+- Tianyu is Studio Head and Creative Director. Use one primary executor and one communication channel. Do not spawn, initialize or delegate to subagents. The ten names in studio/AGENT_DIRECTORY.md denote review perspectives. Read relevant records directly, including agents/<role>/ and existing .codex/agents/<role>.toml as needed. No new roles. No assumption of persistent processes or access to earlier conversations.
+- Principle Zero applies to all communication. Lead with concrete results or decisions. Use four or fewer concise bullets by default, five maximum. Flag approvals, material risks and open issues. Expand only on request.
+- Follow studio/COLLABORATION_PROTOCOL.md. Discussion is the default. Keep research read-only. Record approved changes, actual checks, evidence and next actions through the handbook. Do not claim independent review when the same executor ran the checks.
