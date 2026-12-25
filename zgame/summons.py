@@ -8,7 +8,7 @@ import random
 
 import pygame
 from zgame.paths import asset_candidates, first_existing_path
-from zgame import summon_vfx
+from zgame import summon_vfx, bonds
 
 SKULL_ID = "evolving_skull"
 MAX_COMPANIONS = 3
@@ -85,7 +85,11 @@ def ensure_meta(meta):
     meta["skull_harvest"] = int(number(meta.get("skull_harvest", 0), high=cap))
     meta["summon_shop_visits"] = int(number(meta.get("summon_shop_visits", 0)))
     raw = meta.get("equipped_companions", [])
-    meta["equipped_companions"] = [SKULL_ID] if isinstance(raw, list) and SKULL_ID in raw and meta["skull_level"] else []
+    for key in bonds.GOODS:
+        meta[key] = int(number(meta.get(key, 0), high=3))
+    meta["equipped_companions"] = [k for k in (SKULL_ID, *bonds.SPIRITS)
+                                  if isinstance(raw, list) and k in raw
+                                  and meta["skull_level" if k == SKULL_ID else k]]
     meta.setdefault("skull_combat", None)
 
 
@@ -103,6 +107,10 @@ def form(level):
 
 def description(meta):
     level = max(1, min(6, int(meta.get("skull_level", 0))))
+    from zgame import locale_ui
+    if locale_ui.language() == "zh":
+        return (f"{locale_ui.tr(form(level))} {level}/6 级 · {VOLLEY[level-1]} 枚追踪弹\n"
+                f"灵魂收割 +{int(meta.get('skull_harvest', 0))}% · 3 级与 6 级进化")
     return (f"{form(level)} L{level}/6 | {VOLLEY[level-1]} homing shots | "
             f"Harvest +{int(meta.get('skull_harvest', 0))}% | Evolves L3/L6")
 
@@ -132,14 +140,14 @@ def loadout_button(game, screen):
     return rect
 
 
-def toggle_equipped(meta):
+def toggle_equipped(meta, key=SKULL_ID):
     ensure_meta(meta)
-    if not meta["skull_level"]:
+    if key not in (SKULL_ID, *bonds.SPIRITS) or not meta["skull_level" if key == SKULL_ID else key]:
         return
-    if SKULL_ID in meta["equipped_companions"]:
-        meta["equipped_companions"].remove(SKULL_ID)
+    if key in meta["equipped_companions"]:
+        meta["equipped_companions"].remove(key)
     elif len(meta["equipped_companions"]) < MAX_COMPANIONS:
-        meta["equipped_companions"].append(SKULL_ID)
+        meta["equipped_companions"].append(key)
 
 
 @lru_cache(maxsize=24)
@@ -242,9 +250,10 @@ def damage_wall(game, state, gp, ob, damage, player):
 
 def damage_enemy(game, state, enemies, target, damage, skull, normal=False, beam=False):
     """Resolve a personal kill once, without applying player weapon proc effects."""
-    if target.hp <= 0 or getattr(target, "_death_processed", False):
+    if target.hp <= 0 or getattr(target, "submerged", False) or getattr(target, "_death_processed", False):
         return
-    if normal and getattr(target, "type", "") == "boss_mist" and random.random() < game.MIST_PHASE_CHANCE:
+    if (normal and getattr(target, "type", "") == "boss_mist"
+            and not getattr(target, "_ring_bursts_left", 0) and random.random() < game.MIST_PHASE_CHANCE):
         # Keep the existing Mist boss's projectile evasion, without changing AI.
         direction = pygame.Vector2(target.rect.center) - skull.rect.center
         if direction.length_squared():
@@ -268,7 +277,7 @@ def damage_enemy(game, state, enemies, target, damage, skull, normal=False, beam
     # death guard above prevents duplicates. Active casts never overlap.
     skull.on_kill(True)
     game.increment_kill_count()
-    game._bandit_death_notice(target, state)
+    game._enemy_death_notice(target, state)
     x, y = target.rect.center
     if getattr(target, "_can_split", False) and not getattr(target, "_split_done", False):
         target._split_done = True
@@ -277,7 +286,7 @@ def damage_enemy(game, state, enemies, target, damage, skull, normal=False, beam
     else:
         bandit = getattr(target, "type", "") == "bandit"
         stolen = int(getattr(target, "_stolen_total", 0))
-        drop = (stolen + int(stolen * game.BANDIT_BONUS_RATE) + int(game.BANDIT_BONUS_FLAT) if stolen else 0) if bandit else game.roll_spoils_for_enemy(target) + int(getattr(target, "spoils", 0))
+        drop = game.claim_bandit_drop(target) if bandit else game.roll_spoils_for_enemy(target) + int(getattr(target, "spoils", 0))
         if drop:
             state.spawn_spoils(x, y, drop)
         if bandit and game.META.get("wanted_active", False):
@@ -290,11 +299,7 @@ def damage_enemy(game, state, enemies, target, damage, skull, normal=False, beam
             game.trigger_twin_enrage(target, enemies, state)
         for _ in range(game.BOSS_HEAL_POTIONS if boss else int(random.random() < game.HEAL_DROP_CHANCE_ENEMY)):
             state.spawn_heal(x, y, game.HEAL_POTION_AMOUNT)
-        xp = game.XP_PER_ENEMY_TYPE.get(getattr(target, "type", "basic"), game.XP_PLAYER_KILL)
-        xp = int(xp * (3 if boss else 1.5 if getattr(target, "is_elite", False) else 1))
-        xp += max(0, getattr(target, "z_level", 1)-1)*game.XP_ZLEVEL_BONUS + int(getattr(target, "spoils", 0))*game.Z_SPOIL_XP_BONUS_PER
-        skull.owner.add_xp(xp)
-        target._xp_awarded = True
+        game.award_kill_xp(skull.owner, target)
     game.transfer_xp_to_neighbors(target, enemies)
     if target in enemies:
         enemies.remove(target)
@@ -388,8 +393,8 @@ class Skull:
 
     @property
     def damage(self):
-        biome_mult = 2 if getattr(self.state,"biome_active",None) == "Scorched Hell" else 1
-        return BASE_DAMAGE[self.level-1] * (1+self.harvest/100) * max(0.1, number(self.game.META.get("summon_damage_mult", 1), 1)) * biome_mult
+        biome_mult = self.game.FIRE_DAMAGE_MULT if getattr(self.state,"biome_active",None) == "Scorched Hell" else 1
+        return BASE_DAMAGE[self.level-1] * (1+self.harvest/100) * max(0.1, number(self.game.META.get("summon_damage_mult", 1), 1)) * biome_mult * bonds.bonus(self.game.META)
 
     @property
     def movement_speed(self):
@@ -547,7 +552,7 @@ class Skull:
             if self.quiet >= REGEN_DELAY:
                 self.hp = min(self.max_hp, self.hp+self.max_hp*REGEN_RATE*dt)
             c = game.CELL_SIZE
-            alive = [e for e in enemies if e.hp > 0]
+            alive = [e for e in enemies if e.hp > 0 and not getattr(e, "submerged", False)]
             targets = sorted((e for e in alive if math.dist(e.rect.center, self.rect.center) <= ATTACK_RANGE_TILES*c), key=lambda e: math.dist(e.rect.center, self.rect.center))
             far = math.dist(self.rect.center, self.owner.rect.center) > FOLLOW_DISTANCE_TILES*c
             retreat = self.hp/self.max_hp < .25
@@ -590,7 +595,7 @@ class Skull:
         if self.level < 6 or self.hp <= 0:
             return
         game,state = self.game,self.state
-        candidates = [e for e in enemies if e.hp>0 and
+        candidates = [e for e in enemies if e.hp>0 and not getattr(e, "submerged", False) and
                       math.dist(e.rect.center,self.rect.center)<=ATTACK_RANGE_TILES*game.CELL_SIZE]
         if self.beam_left<=0:
             waiting = min(dt,self.beam_cd)
@@ -651,8 +656,8 @@ class Skull:
             start = shot["x"], shot["y"]
             shot["life"] -= dt
             target = shot["target"]
-            if target is None or target.hp <= 0 or target not in enemies:
-                candidates = [e for e in enemies if e.hp > 0 and math.dist(e.rect.center,start) <= ATTACK_RANGE_TILES*game.CELL_SIZE]
+            if target is None or target.hp <= 0 or target not in enemies or getattr(target, "submerged", False):
+                candidates = [e for e in enemies if e.hp > 0 and not getattr(e, "submerged", False) and math.dist(e.rect.center,start) <= ATTACK_RANGE_TILES*game.CELL_SIZE]
                 target = min(candidates, key=lambda e: math.dist(e.rect.center,start)) if candidates else None
                 shot["target"] = target
             if target:
@@ -667,7 +672,7 @@ class Skull:
             shot["trail"].append((*start,shot["life"]+dt))
             shot["x"],shot["y"] = end
             wall = first_wall(game, state, start, end, 3)
-            hits = [(d,e) for e in enemies if e.hp > 0 and (d := segment_hit(e.rect,start,end,3)) is not None]
+            hits = [(d,e) for e in enemies if e.hp > 0 and not getattr(e, "submerged", False) and (d := segment_hit(e.rect,start,end,3)) is not None]
             hit = min(hits,key=lambda h:h[0]) if hits else None
             if wall and (hit is None or wall[0] <= hit[0]):
                 damage_wall(game,state,wall[1],wall[2],shot["damage"],self.owner)
@@ -700,7 +705,7 @@ class Skull:
             s[7] += step
             end = self.procession_world(s[0],s[1])
             radius = game.CELL_SIZE*PROCESSION_RADIUS_TILES
-            contacts = [(e,e.rect) for e in list(enemies) if e.hp > 0]
+            contacts = [(e,e.rect) for e in list(enemies) if e.hp > 0 and not getattr(e, "submerged", False)]
             contacts += [(ob,ob.rect) for gp,ob in nearby_walls(game,state,start,end,radius) if ob.type == "Destructible"]
             for obj,rect in contacts:
                 if self.resume_grace > 0 or self.clock-self.hit_times.get(obj,-999) < CONTACT_GAP:
@@ -734,7 +739,7 @@ class Skull:
     def render_margin(self):
         return summon_vfx.canvas_size(self.level)+summon_vfx.HOVER_HEIGHT+32
 
-    def draw(self, screen, sx, sy):
+    def draw(self, screen, sx, sy, *, avoid=None):
         size = summon_vfx.canvas_size(self.level)
         index = 2 if self.level == 6 else 1 if self.level >= 3 else 0
         art = directional_sprite(index, size, self.visual_facing)
@@ -751,13 +756,16 @@ class Skull:
             fragments = summon_vfx.dissolve_frame(art,phase)
             screen.blit(fragments,(dest.x-16,dest.y-16))
         width = min(48,size-8)
-        font = hud_font()
+        from zgame import locale_ui as loc
+        font = loc.chinese_font(13, True) if loc.language()=="zh" else hud_font()
         # The large final form can extend above the viewport. Keep its compact
         # status stack below the top HUD instead of losing both bars offscreen.
         y = max(self.game.INFO_BAR_HEIGHT+font.get_linesize()+4,dest.top-13)
+        if avoid and avoid.colliderect(int(sx)-52, y-font.get_linesize()-2, 104, font.get_linesize()+16):
+            y = max(avoid.bottom, dest.bottom - size//8) + font.get_linesize() + 4
         if self.hp <= 0:
             # A small persistent status marker, not a permanently faded living sprite.
-            text = hud_font().render("DOWN",True,(132,99,148))
+            text = font.render(loc.tr("DOWN"),True,(132,99,148))
             screen.blit(text,text.get_rect(midbottom=(int(sx),int(sy-6))))
             return
         pygame.draw.rect(screen,(35,20,45),(int(sx-width/2),y,width,5))
@@ -767,7 +775,7 @@ class Skull:
         if self.level == 6:
             color = (244,168,255) if self.charge >= PROCESSION_KILL_THRESHOLD else (174,95,232)
             pygame.draw.rect(screen,color,(int(sx-width/2),y+8,int(width*min(1,self.charge/PROCESSION_KILL_THRESHOLD)),5))
-        label = f"Eidolon +{self.harvest}%"
+        label = loc.tr("Eidolon")+f" +{self.harvest}%"
         text = font.render(label,True,(228,200,248))
         screen.blit(text,text.get_rect(midbottom=(int(sx),y-2)))
 
@@ -780,6 +788,8 @@ def hud_font():
 def start_level(game, state, player):
     ensure_meta(game.META)
     state.companions = []
+    state.spirits = [bonds.Spirit(k, player) for k in bonds.SPIRITS
+                     if not game.IS_WEB and k in game.META["equipped_companions"]]
     if not game.META["skull_level"] or SKULL_ID not in game.META["equipped_companions"]:
         return
     saved = game.META.get("skull_combat")
@@ -789,6 +799,8 @@ def start_level(game, state, player):
 
 
 def update(game, state, dt, enemies):
+    for spirit in getattr(state, "spirits", ()):
+        spirit.update(game, state, dt, enemies)
     # Substep to maintain steering and hit timing when a frame is slow.
     steps = max(1,math.ceil(dt/(1/60)))
     for _ in range(steps):
@@ -821,6 +833,8 @@ def enemy_target(game, state, enemy, player):
 
 
 def draw_effects(game,state,screen,camx,camy):
+    for spirit in getattr(state, "spirits", ()):
+        spirit.draw(game, screen, (camx, camy))
     def project(x,y):
         return game.iso_world_to_screen(x/game.CELL_SIZE,(y-game.INFO_BAR_HEIGHT)/game.CELL_SIZE,0,camx,camy)
     for skull in getattr(state,"companions",()):
