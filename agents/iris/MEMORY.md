@@ -27,4 +27,8 @@ For [G-03](../../studio/DECISION_LOG.md), keep the Memory Devourer silhouettes a
 
 ## New evidence
 
+**2026-12-21 · P0/P1.** Bind the pickup silhouette to its HUD feedback. Keep the outlet direction projected on the opposite clipped lane after fog, below boss warnings. See [native evidence](HANDOFF.md).
+
 Keep the latest [handoff](HANDOFF.md) separate from the record above. No historical review establishes final visual acceptance of newly integrated twins. Link fresh captures, language, resolution, domain and remaining visual issues after review. Full past conversations and unrecorded feedback are unavailable to a fresh session.
+
+**G-07 · 2026-12-17** — The closed warning read in either direction. Keep a gap between the ember and the [open chevron](../../zgame/cast_art.py) aligned with projected velocity.
