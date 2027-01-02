@@ -1,14 +1,14 @@
-# Current Game — Product Requirements Document
+# NeuroSurvivor · Desktop product requirements
 
-Version: 1.3 draft | Updated: 2026-11-06 | Project: NeuroSurivor
+Version 1.4 draft · 2026-12-31 · Native desktop · 产品需求文档
 
-This document defines the current native desktop game, the requirements needed to finish it, and the deferred feature backlog. It is documentation only. It does not authorize implementation, asset replacement, balance changes, or removal of existing gameplay.
+**Read first.** [Campaign rules](#3-player-journey-and-run-structure) and the [five encounters](#8-enemies-encounters-and-hazards) describe the desktop game. [Story and endings](#13-story) describe the writer’s story, proposed scenes and unresolved branches. This revision changes documentation only. It authorizes no gameplay, balance, save, script or asset changes.
 
 ## 1. Product definition
 
 ### 1.1. Game overview
 
-**NeuroSurivor is a single-player, isometric survival action game in which a healing agent fights through a deteriorating neural world.** The player moves through an arena under pressure from enemy waves, collects resources, and develops a build that changes how they survive. Basic shooting is automatic; the player's attention goes toward positioning, choosing routes, timing targeted abilities, and deciding which upgrades are worth buying.
+**Survive inside a novelist’s fading memory.** In this single-player isometric action game, a healing agent moves through five chapters of the writer’s inner world. Automatic fire frees the player to dodge, line up Blast, time a Dash and decide when to risk collecting resources. On boss stages, staying alive buys time. Pursuing a kill puts that safety at risk and, in the proposed story, can restore a specific memory.
 
 The central experience is a repeating exchange between action and planning. Combat tests the current build; level-up choices strengthen it during a stage; the shop lets the player spend what they earned, address a weakness, or pursue a different combination before the next encounter. A run gradually changes from a lone agent relying on movement and basic fire into a more elaborate combination of projectile effects, ground hazards, defenses, turrets, and an evolving companion.
 
@@ -18,33 +18,31 @@ The central experience is a repeating exchange between action and planning. Comb
 | Player count | One player controlling one healing-agent character. Turrets and companions are autonomous allies. |
 | Platform | Native/local desktop, with Windows as the current development environment. |
 | View and movement | Isometric presentation with movement across a continuous combat floor, blocking terrain, and breakable obstacles. |
-| Main interactions | Move and dodge, let automatic attacks engage eligible targets, aim Blast or Teleport, collect resources, choose upgrades, and buy props. |
+| Main interactions | Move, dodge, let automatic attacks engage targets, aim Blast, Dash while moving, collect resources, choose upgrades and shop. |
 | Immediate objective | Keep the agent alive until the current stage's survival timer expires. |
 | Run progression | Carry the intended player upgrades, purchased props, and companion progression through successive stages and shops. |
-| Current environment | Region 04 — Fractured Depths; other region art remains outside active production scope. |
-| Long-term endpoint | Campaign length, final boss, endings, and any endless-mode structure remain product decisions. |
+| Campaign | 25 stages in five ordered chapters, each with a guardian encounter. The four gameplay domains vary independently. |
+| After Stage 25 | Choose Endless for a 60-second opening survival round. Subsequent rounds rotate the domain and encounter, requiring at least 60 seconds of survival and all bosses defeated. |
 
 ### 1.2. Premise, world, and player role
 
-The narrative places the game inside a brain affected by Alzheimer's disease. Memories are fragmenting, connections are weakening, and hostile forces spread through the remaining network. The environments translate that premise into a surreal landscape of fractured stone, organic roots, luminous pathways, and deep suspended spaces. Enemies and bosses express themes of corruption, confusion, and memory loss through their appearance and behavior.
+**Story direction · 剧情设定.** A celebrated novelist retires after signing copies of his final book. Two years later he receives an Alzheimer’s diagnosis in hospital. As he loses the connections between names, people and events, scenes from his books mingle with his own past. The same imagination that gave him a career now supplies the threats the player faces. Leviathan once lived in one of his novels.
 
-The player embodies a composite healing agent. The README's fictional concept combines experimental treatment, nanobot swarms, neurotransmitter support, and cognitive-training protocols into one controllable character. These ideas provide a narrative identity for the agent and its upgrades; they do not establish separate playable classes or medically accurate abilities. Each run represents a treatment cycle attempting to preserve the network for longer. This is a fictional game premise, not a claim about medical treatment.
+**Player role.** The agent is a fictional composite of experimental therapy, nanobots, neurotransmitter support and cognitive training. These are narrative explanations for one controllable character. Keeping the agent alive sustains a treatment attempt. Defeating a guardian can reconnect a story to the person or event behind it. The writer should still remember the creature he invented when the battle is over.
 
-The player's practical role is to keep that agent alive and make an effective build from available choices. Automatic fire handles routine attacking, while movement and targeted skills provide direct control over danger. The player must recognize approaching threats, avoid being trapped by obstacles or enemies, and decide when a resource pickup is worth leaving a safer route.
-
-The broader story aims toward preservation, stabilization, and possible recovery. Named endings and the final confrontation remain deferred concepts in section 13. Current stage success is timed survival; it does not yet certify that a brain region has been restored, that a treatment has succeeded, or that a narrative ending has been reached.
+**What the player can see today.** The desktop campaign resolves stages by survival and offers Endless after Stage 25. The hospital scenes, changes in memory and branching endings in [§13](#13-story) are design requirements under review. Recovery belongs to the fiction and makes no claim about treatment in real life.
 
 ### 1.3. Core gameplay loop and decisions
 
-The basic loop is **enter a stage → survive and collect → choose upgrades → complete the stage → shop and prepare → enter the next stage**. Three connected time scales give the player different kinds of decisions:
+**Campaign loop** — Enter a stage → survive waves and collect resources → choose upgrades during combat → resolve the stage. After Stages 1–24, shop and roll the next domain. After Stage 25, resolve the campaign and offer Endless.
 
 | Time scale | What the player does | Why the choice matters |
 | --- | --- | --- |
-| Moment to moment | Move around walls and enemies, maintain useful firing distance, avoid hostile ground effects, and use Blast or Teleport when needed. | Good positioning creates room to attack and collect; poor positioning can make even a strong build vulnerable. |
+| Moment to moment | Move around obstacles, maintain firing distance, avoid hazards and use Blast or Dash. | A safe route creates time to attack and collect. |
 | Within a stage | Gather currency and healing, gain XP, select level-up improvements, and respond to changing enemy composition or a boss. | The player balances immediate safety against resources and power that will help later in the run. |
-| Between stages | Review the build, buy or upgrade props, preserve useful shop offers, reroll when worthwhile, and proceed through the current domain-selection flow. | Spending decisions determine whether the next stage emphasizes damage, defense, allied support, ground control, or economy. |
+| Between stages | Buy or upgrade props, lock offers, reroll and leave the shop for an automatic four-sided domain roll. | The build carries forward. The stage number determines the chapter. |
 
-Current ordinary stages last 45 seconds and boss stages 60 seconds. Those values describe combat timers, not total run length: menus, pauses, level-up choices, and shopping add time, and a final campaign endpoint is not established. Health depletion produces failure with the current retry/home options; starting a fresh run resets run-owned power according to section 3.
+The campaign has 20 ordinary stages at 45 seconds and five boss stages at 60 seconds. One uninterrupted clear therefore budgets **20 minutes of combat timers**, excluding menus, pauses, upgrade choices, shops, retries and future cutscenes. Losing all HP leads to failure. Retry and New Run have different consequences (§3 and §12).
 
 Build decisions should remain understandable through their effects. A projectile-focused build changes how shots reach groups of enemies. Ground-effect props reward useful movement routes. Shield props can turn protection into offensive pulses. Turrets add supporting fire, while Eidolon supplies an autonomous ally that evolves through purchases. Economy props affect when money is collected, saved, spent, protected, or borrowed. These are overlapping approaches rather than fixed character classes, and current path labels do not imply implemented set bonuses or locked specialization trees.
 
@@ -54,27 +52,25 @@ The game should feel approachable at the level of basic controls and demanding a
 
 Combat should alternate between manageable pressure and moments that require a deliberate response: a dangerous enemy closes in, a Bandit threatens resources, a boss changes phase, or several hazards limit the available route. Growth should be visible through changed attack behavior, stronger defenses, added allies, and clearer build identity. More effects should not make it harder to recognize the agent, a threat, or an escape route.
 
-For example, a player might enter a stage with projectile upgrades, collect coins while circling an obstacle, use Teleport to leave a closing gap, and finish with enough currency to choose between another offensive purchase and protective shielding. This illustrates the intended decision rhythm, not a scripted encounter or a guarantee of specific shop offers.
+For example, with eight seconds left and a guardian nearly defeated, the player can circle behind cover or spend Dash to get back into firing range. Either route can clear the stage. Taking the second route gives the player a better chance to finish the guardian. The proposed chapter scene shows the consequence in the writer’s daily life.
 
 Replay value currently comes from changing upgrade and shop choices, enemy pressure, resource decisions, and combinations of the present systems. Permanent account unlocks, a completed branching campaign, and ending-dependent progression must not be used as current product promises. Pause, continue, and clear results support returning to a run; their exact state guarantees are specified in section 12.
 
 ### 1.5. Current content and visual identity
 
-The current world presentation centers on **Fractured Depths**, a cracked-stone platform suspended over a violet neural abyss. Pale breakable walls, darker permanent root-walls, cliff edges, distant formations, and sparse lilac growth give the player recognizable landmarks and obstacle silhouettes. Branching ground illumination suggests neural connections while leaving the combat floor readable. Its geometry remains still as selected lights breathe asynchronously.
+Five chapters follow a fixed order (§8.1). Each spans four ordinary stages and one guardian stage. Chapter landmarks and encounters give each area its identity. A separate domain changes combat conditions and neural illumination (§9).
 
-The approved ground-network colors are Wind cyan-blue, Forest purple, Fire red, and Stone pale gold to yellow. These identify existing gameplay modifiers within the current environment; they do not mean four additional region art sets are finished. The environment requirements and preserved `region04-shimmer` baseline are detailed in section 9.
-
-Present combat content includes ordinary pursuers and specialized enemies, Coin Bandits, two boss types—Memory Devourer and Mistweaver—and a twin Memory Devourer encounter. The current shop contains 21 props, covering offensive effects, defenses, economy, turrets, and Eidolon. Eidolon evolves through six purchases from Bloombone to Soulflame to Rift Skull. Sections 6–8 distinguish functioning paths, incomplete abilities, and future requirements; this overview does not imply that every interaction, asset, or encounter has passed acceptance.
+The roster includes specialist enemies, Coin Bandits and five scheduled boss encounters, including a linked pair. The shop offers 26 items plus a separate reroll action. Eidolon evolves over six purchases. Sunwing and Tideveil add attack and healing support. See §§6–8 for individual contracts and verification gaps.
 
 ### 1.6. Audience, naming, and product pillars
 
 The intended audience is players who enjoy survival encounters, automatic-attack combat, tactical movement, and experimenting with item combinations. The design should support both a first-time player learning the basic loop and a returning player comparing builds. Target total session length, difficulty expectations, accessibility needs, and audience fit require playtesting; no audience research or final numerical targets are claimed here.
 
-Use **NeuroSurivor**, with this spelling, as the project name following the naming update. Historical references still contain **NEURONVIVOR**, **NEUROSURVIVOR**, and **NEUROSURIVER**. Title-screen copy, window titles, logos, and distribution naming need a consistency pass; their existence does not establish separate games or editions.
+**NeuroSurvivor** identifies the studio project here. Preserve the current desktop title `NeuroSurivor` pending the naming review. Older references include NEURONVIVOR, NEUROSURVIVOR and NEUROSURIVER. This revision does not rename the executable, UI, save keys or distribution artifacts.
 
 1. **Readable survival combat.** The player can identify threats, damage areas, obstacles, and recovery opportunities even when several systems are active.
 2. **Meaningful build choices.** Upgrades change recognizable behavior or tradeoffs, and the player can explain why a purchase helps the current run.
-3. **A coherent neural world.** The character, enemies, organic ruins, branching illumination, and abyss share a visual and narrative identity.
+3. **A coherent inner world.** Each chapter links one encounter to a specific memory. A player who skips every scene must still understand the combat objective.
 4. **Reliable run continuity.** Purchases, upgrades, resources, and progress behave predictably across combat, shops, pause, retry, and resume.
 5. **Responsive desktop play.** Movement, skill targeting, feedback, and menus remain usable during dense encounters.
 
@@ -87,10 +83,10 @@ The latest user direction and root `AGENTS.md` take precedence over historical n
 ### Current delivery scope
 
 - Native/local desktop game, with Windows as the current development environment. Support for other desktop operating systems requires a separate packaging and validation decision.
-- Region 04 — **Fractured Depths** is the only environment in active art and asset scope. Add other region descriptions and production assets only after their art and assets are finalized.
+- Preserve the five native chapter environments and approved assets. This revision covers how the chapters fit the campaign and story. Visual redesign remains outside scope.
 - Preserve the selected `region04-shimmer` baseline from checkpoint `5184282`, including its geometry and rendering until a specific refinement is requested.
 - Retain existing gameplay, actors, approved environment assets, deterministic seeds, obstacle handling, world alignment, cached illumination, and save compatibility.
-- Existing runtime biome modifiers and identifiers remain compatibility behavior. Region 04 is the environment-art designation; this PRD does not equate it with the fourth entry in a gameplay-biome list or remove the other modifiers.
+- Keep chapter order separate from gameplay domains and historical asset identifiers. Region 04 refers to the Fractured Depths asset baseline, now used in chapter two.
 - Browser development, browser builds, browser optimization, and browser acceptance are outside this milestone. Historical browser sections in `Props` do not create desktop release gates.
 
 Multiplayer, online accounts, cloud saves, monetization, mobile/console ports, and a new engine are outside this PRD's delivery scope. Controller support is a future product decision, not an established feature.
@@ -102,7 +98,9 @@ Multiplayer, online accounts, cloud saves, monetization, mobile/console ports, a
 | Present | A corresponding runtime path exists in the inspected source. This does not imply current-session testing or final acceptance. |
 | Partial | Supporting code or design exists, but end-to-end behavior, completeness, or presentation still needs verification/work. |
 | Required | A completion requirement proposed by this PRD; not a claim of implementation. |
-| Deferred | Documented future concept outside the immediate desktop/Region 04 milestone. |
+| Story direction | Narrative premise or outcome requested for the PRD. No implementation or final script approval is implied. |
+| Proposed | A candidate scene, rule or test for review before production. |
+| Deferred | Future content outside the current desktop scope. |
 | Decision | Product behavior or a final value needs an explicit choice. |
 | P0 | Protect the playable baseline: core loop, correctness, save integrity, readability, and stability. |
 | P1 | Complete and polish the desktop product after baseline correctness. |
@@ -112,7 +110,7 @@ Priorities are planning recommendations. They are not a request to implement eve
 
 ## 3. Player journey and run structure
 
-The primary journey is: launch → title/instructions/settings → new run or continue → timed combat → level-up choices during combat → level result → shop → next-domain selection → next level. Pause provides inspection and navigation without consuming combat time. Failure presents retry/home choices; current retry behavior is distinct from starting an entirely fresh run.
+Title → New Run or Continue → combat and level-up choices → result. Resume may return to combat, a pending shop or Endless. Pause stops the combat clock. Failure offers recovery without automatically starting a new campaign.
 
 | ID | Requirement | Status / priority | Acceptance condition |
 | --- | --- | --- | --- |
@@ -120,11 +118,12 @@ The primary journey is: launch → title/instructions/settings → new run or co
 | RUN-02 | A fresh run resets run-owned currency, props, player progression, summon ownership/harvest, shop state, and run counters while retaining intended preferences. | Present / P0 | Starting again cannot inherit combat power, debt, rewards, or companion progression from the previous run. |
 | RUN-03 | Ordinary stages use timed survival; current limits are 45 seconds normally and 60 seconds on boss stages. | Present / P0 | Timer, combat state, and result agree; pause and level-up selection do not spend stage time. |
 | RUN-04 | Health depletion causes failure with a clear result and recovery path. | Present / P0 | Death is resolved once; rewards and purchases are not duplicated through retry/home transitions. |
-| RUN-05 | Completed stages lead through result and shop into the next stage, retaining the intended run build. | Present / P0 | Continue works from both a combat snapshot and a pending shop without skipping or replaying settlement. |
-| RUN-06 | Define campaign length, final encounter, post-final behavior, and whether an endless mode exists. | Decision / P1 | One approved progression specification determines the end of a run and subsequent menu options. |
-| RUN-07 | Define whether defeating a boss is required to clear its stage. | Decision / P1 | Instruction text, timer behavior, rewards, and narrative agree with the chosen rule. |
+| RUN-05 | After a clear on Stages 1–24, settle the stage, shop, then roll the next domain on exit. | Present / P0 | Continue restores a pending shop without paying out twice or skipping a stage. |
+| RUN-06 | Stage 25 closes the campaign. Save the Endless transition without a pending shop. | Present / P0 | The player may enter Endless, leave and continue into it, or retry Stage 25. Retry clears the Endless flag. |
+| RUN-07 | Survive the campaign timer, including on guardian stages. | Present / P0 | A living boss at timeout permits a clear. An early boss kill leaves the timer running. Dying before the clear still fails the attempt. |
+| RUN-08 | Start Endless on the final map with a 60-second survival round, then cycle the five encounters and rotate domains without shopping. | Present / P1 | In later rounds, time alone or killing the boss early is insufficient. Advance once both requirements hold. |
 
-Current timer expiration is a success condition, including the boss-stage timer path. Do not describe boss defeat as a mandatory clear requirement until that rule changes. Current level configuration supports continued progression; a completed finite campaign and narrative ending system are not established by the inspected flow.
+**Mode boundaries.** The desktop practice jump retains the build and domain and skips normal settlement. The standalone Stage 20 friend trial counts up until Leviathan dies or the player dies. Neither defines campaign progression. Proposed story credit is limited to regular campaign play (§13).
 
 ## 4. Controls, camera, and player combat
 
@@ -134,10 +133,10 @@ Current timer expiration is a success condition, including the boss-stage timer 
 | --- | --- | --- |
 | Movement | WASD by default, mapped to the isometric view; diagonal input is normalized. | Consistent movement in all directions, collision sliding, and no movement through blocking terrain. |
 | Basic attack | Automatic target selection and fire within range. Nearby breakable obstacles can take priority. | The target and projectile behavior must be understandable; no burst of stored shots when a target appears after idle time. |
-| Blast | Q by default enters targeting; left-click confirms a valid point. Current cooldown: 10 seconds. | Show area/range, validity, cast feedback, and cooldown. Invalid casts must not spend the cooldown. |
-| Teleport | E by default enters targeting; left-click confirms a valid destination. Current cooldown: 6 seconds. | Show destination validity; never place the player inside a blocking obstacle or outside playable bounds. |
-| Pause | Escape opens the pause flow; targeting cancellation must remain consistent with that flow. | Explain cancel-versus-pause behavior and verify it in instructions and gameplay. |
-| Rebinding | Settings exposes movement, Blast, and Teleport bindings. | Bindings persist and update prompts; reject or explain conflicts and reserved keys. |
+| Blast | Press J to track a nearby valid enemy in range. Press J again to commit the impact point. Moving the mouse takes over aiming and left-click confirms. | Show target, validity and the 10 s cooldown. Right-click or Escape cancels targeting without spending the cast. |
+| Dash | Press K while moving to dash in the movement direction. | Show the 8 s base cooldown and Slipstream reduction. Test movement near obstacles and edges. |
+| Pause | Escape cancels targeting first. Otherwise it opens Pause. | Resume without spending combat time. |
+| Rebinding | Settings stores movement, Blast and Dash bindings. | Preserve custom bindings and update prompts on new and resumed runs. |
 | Menus | Mouse selection and existing keyboard handling. | All required actions remain reachable at supported desktop resolutions. |
 
 ### Combat requirements
@@ -154,18 +153,20 @@ Acceptance: movement and aiming work in all directions and near walls; hits do n
 
 ## 5. Progression, pickups, and build identity
 
+Fresh desktop runs start at 40 HP and 14 shot damage. Enemy health grows 8% per stage through index 10, then 4.8% per stage, and 4% per wave before elite and type modifiers. Wind retains the cyclone and +12% movement speed. Forest retains fog, grants +40% XP and adds 20% to direct player shots, Blast and Aegis hits within three tiles of the player. Fire multiplies player shots, Blast, Eidolon, Aegis and enemy shots by 1.75. Contact uses the separate chapter and boss rules. Stone grants 50% player shields, 25% ordinary enemy shields and 12.5% boss shields.
+
 The runtime contains XP progression, queued level-up choices, collectible items, coins/spoils, and healing pickups. Player level is separate from stage number, wave number, prop level, and Eidolon evolution; UI must distinguish these concepts.
 
 | ID | Requirement | Status / priority |
 | --- | --- | --- |
 | PROG-01 | Award source-appropriate XP and process all earned level-ups without losing queued choices. | Present / P0 |
-| PROG-02 | Show four sampled choices where eligible: +1 damage, +5% fire rate, +10% range, +5% speed, +5 max HP with healing, or +2 percentage points crit. Respect effective stat caps. | Present / P0 |
+| PROG-02 | Show four sampled choices where eligible: +2 damage, +5% fire rate, +10% range, +5% speed, +5 max HP with healing, or +2 percentage points crit. Respect effective stat caps. | Present / P0 |
 | PROG-03 | Apply chosen upgrades once, show the resulting value, and preserve them within the run. | Present / P0 |
 | PROG-04 | Coins and healing pickups use correct collection radius, values, caps, ownership, and cleanup. Heal only up to the applicable maximum. | Present / P0 |
 | PROG-05 | Preserve collectible/main-block and run item counters without implying that collecting every item is the current stage-clear condition. | Present / P0 |
 | PROG-06 | Distinguish temporary level buffs, run-owned upgrades, consumable resources, and permanent preferences. Do not imply unimplemented progression between runs. | Required / P0 |
 | PROG-07 | Give props readable path labels, icons, and consistent card colors in shop and pause. | Partial / P1 |
-| PROG-08 | Define path completion rewards, higher-tier unlock conditions, and any combinations that affect endings. | Deferred / P2 |
+| PROG-08 | Define path completion rewards and higher-tier unlock conditions separately from story outcomes. | Deferred / P2 |
 
 Acceptance: choosing an upgrade updates live stats and pause information consistently; capped options do not offer ineffective purchases/choices; save/reload and level transitions do not compound multipliers or duplicate pickups.
 
@@ -175,7 +176,7 @@ Acceptance: choosing an upgrade updates live stats and pause information consist
 
 Props turn currency earned during combat into a distinct build: stronger projectiles, persistent ground damage, shield sustain, allied attackers, or economic risk and reward. Purchases must offer a readable benefit and tradeoff before the player spends currency. In this section, "props" means purchasable gameplay items; Region 04 scenery and environment assets are specified in section 9.
 
-The catalog and values below are a source-reviewed snapshot as of 2026-11-03, not final balance or evidence of completed gameplay acceptance. Preserve current behavior until a change is explicitly approved. Where older descriptions in `Props` disagree with the current catalog or effect code, record the discrepancy instead of silently changing the game.
+The 2026-12-31 catalog check covers stable IDs, base prices, rarity and catalog limits. The detailed tuning notes below retain the 2026-11-03 review where no later decision supersedes it. Confirm live effects against the desktop build before balance sign-off.
 
 - **SHOP-01 — P0, Present:** Offer a randomized catalog with rarity, current cost, description, ownership/level, and purchase eligibility. Keep four normal offers and the separate reroll mechanism readable.
 - **SHOP-02 — P0, Present:** Preserve offer locks, rerolls, level/ownership price scaling, coupon discounts, caps, and shop save state. A completed transaction changes money and ownership exactly once.
@@ -183,11 +184,11 @@ The catalog and values below are a source-reviewed snapshot as of 2026-11-03, no
 - **SHOP-04 — P0, Present:** Preserve interest, debt, protected currency, bounty windows, and Bandit interactions. Settlement order and shop re-entry must not produce duplicate payouts or repayments.
 - **SHOP-05 — P0, Present:** Preserve the eligible Eidolon guarantee on every third distinct level's shop visit, including rerolls. If all four normal offers are locked, the temporary extra offer must preserve those locks. At Eidolon's cap, use ordinary eligible offers.
 - **SHOP-06 — P1, Required:** Show current/next values, meaningful tradeoffs, debt remaining, relevant payout limits, path identity, and consumable duration in concise player-facing language.
-- **SHOP-07 — P1, Decision:** Reconcile the proposed four-sided die domain-selection flow in `Props` with the current hidden-card picker. Define what the player chooses, when the domain is revealed, and what confirmation means.
+- **SHOP-07 — P1, Present.** Leaving the campaign shop automatically rolls a four-sided die for the next gameplay domain. The roll cannot reorder chapters, select a guardian or change a recorded story result.
 
 ### 6.2. Catalog, acquisition, and ownership
 
-All 21 props below are present in `zgame/shop_support.py`. Base costs use earned in-game currency; the final card price includes scaling and discounts. Rarity is the catalog's numeric tier, not a guaranteed drop probability. Reroll is a separate shop action and does not occupy a build slot.
+The desktop catalog contains **26 purchasable items** and a separate reroll action. Base costs precede scaling and discounts. Rarity is the numeric catalog tier. Reroll occupies no build slot.
 
 | Family | Item / stable ID | Base cost | Rarity | Current limit and purchase result |
 | --- | --- | ---: | ---: | --- |
@@ -211,7 +212,12 @@ All 21 props below are present in `zgame/shop_support.py`. Base costs use earned
 | Economy / lucky | Wanted Poster / `wanted_poster` | 15 | 2 | No catalog purchase cap; add two upcoming level activations to the bounty window. |
 | Allied damage | Auto-Turret / `auto_turret` | 14 | 2 | Level 5; add one orbiting turret per level. |
 | Allied damage | Stationary Turret / `stationary_turret` | 14 | 1 | Owned-count cap 99; add one placement attempt per upcoming level. |
-| Companion | Eidolon / `evolving_skull` | 18 | 2 | Level 6; first purchase equips one companion; later purchases evolve that actor. |
+| Companion | Eidolon / `evolving_skull` | 18 | 2 | Level 6, evolving one companion across purchases. |
+| Support | Sunwing / `sunwing` | 18 | 2 | Level 3. Strike a visible enemy every 1.7 s for 24 damage per rank. |
+| Support | Tideveil / `tideveil` | 22 | 3 | Level 3. Restore 2 HP per rank every 8 s. |
+| Mobility | Slipstream / `slipstream` | 13 | 2 | Level 3. Reduce Dash cooldown by 0.6 s per rank. |
+| Skill | Solar Lens / `solar_lens` | 14 | 2 | Level 3. Increase Blast damage by 20% per rank. |
+| Support | Soul Link / `soul_link` | 16 | 2 | Level 3. Increase summon damage and healing by 20% per rank. |
 | Shop action | Reroll / `reroll` | 3 | — | Repeatable while affordable; refresh unlocked offers. |
 
 *Shady Loan's catalog base cost is zero, but the current shared price function floors the payable cost at one coin. This discrepancy must be resolved before describing the offer as free; this PRD does not change that behavior.*
@@ -297,22 +303,24 @@ Values separated by slashes correspond to successive item levels. Damage percent
 
 The current code uses fields named "waves" for repayment and bounty windows, but the relevant transitions are level entry/shop exit. Player-facing copy must identify the actual transition rather than confusing it with a timed enemy spawn wave. A single-tier loan with only one remaining step goes directly from its grace period to final collection at the next eligible settlement.
 
-**PROP-10 — P0, Required:** Make settlement order explicit: resolve the shop-exit interest payout before calculating the loan payment. Protect against duplicate payouts or collections if the following domain picker is canceled, the shop reopens, or the session resumes. These are acceptance requirements, not a claim that every re-entry path has already passed.
+**PROP-10 — P0, Required.** Resolve shop-exit interest before calculating the loan payment. Prevent duplicate payouts or collections across the domain roll, shop re-entry and resume.
 
 **PROP-11 — P1, Required:** Explain outcomes with a short receipt: balance before settlement, interest earned, requested debt payment, amount actually paid, protection applied, debt remaining, and any default penalty. For example, Lockbox level 4 protects 70 of 100 coins from one applicable loss; it does not guarantee those same 70 coins remain protected through every later event. With 100 coins and Interest level 2, interest adds 10 before a subsequent loan calculation uses the resulting balance.
 
 ### 6.7. Pricing, offers, locks, and rerolls
 
-For ordinary items, the present pricing calculation is:
+Desktop stage clears grant 12, 18, 24, 30 or 36 coins per stage in chapters 1–5, respectively. Bank the bonus once with collected coins. Ordinary kills roll a 70% chance to drop their type's amount. Ravagers always drop 2–5. Returning absorbed coins, Bandit refunds and bounties remain separate. XP for regular kills follows the same base, enemy level, elite and absorbed-coin rules across weapons, summons and skills.
 
-`scaled = round(base cost × 1.12^stage index × (1 + 0.02 × stage index) × 1.15^owned level)`
+Ordinary items use this price formula.
+
+`scaled = round(base cost × 1.08^stage index × 1.10^owned level)`
 
 `payable = max(1, round(scaled × (1 − 0.05 × Coupon level)))`
 
 Stage index is zero-based and Coupon level is capped at four. Use the game's existing rounding behavior at both stages. "Owned level" is the canonical value for that prop, including reserve/window/count-based values; it is not always the number of previous purchases. Reroll uses its base cost and Coupon discount with the same one-coin minimum, without ordinary stage/ownership scaling in the current price function. Do not infer an escalating reroll schedule from unused tuning constants.
 
 - **PROP-12 — P0, Required:** The displayed price, affordability state, amount deducted, and saved balance must agree. Buying Coupon must refresh prices; a zero-base item must not display a free purchase if the shared function charges one coin.
-- **PROP-13 — P0, Required:** Keep four normal offers, a separate reroll action, and up to four preserved locks. Rerolls retain valid locks and exclude capped candidates. Rarity weights vary with stage; do not publish invented fixed odds. The selection fallback for a small eligible pool may repeat candidates, so uniqueness must not be promised without revising that behavior.
+- **PROP-13 — P0, Required:** Keep four normal offers, a separate reroll action, and up to four preserved locks. Rerolls and Continue retain valid locks within a run. Starting a new run clears all locks and cached offers, including after defeat. Rerolls exclude capped candidates. Rarity weights vary with stage; do not publish invented fixed odds. The selection fallback for a small eligible pool may repeat candidates, so uniqueness must not be promised without revising that behavior.
 - **PROP-14 — P0, Required:** Preserve the existing Eidolon guarantee on every third distinct level's shop visit, including rerolls while eligible. If all four offers are locked, use the temporary fifth offer without replacing a lock. Do not let repeatedly opening one level's shop count as additional levels.
 - **PROP-15 — P1, Required:** Explain lock state, cap state, unaffordable state, and empty purchased slots independently. Provide clear feedback for a rejected purchase without taking money or advancing item state.
 
@@ -357,7 +365,7 @@ The following are design backlog from `Props`, not additions to the current purc
 | Projectile and elemental builds | Bleeding Edge, Explosive Crits, Razor Focus, Frost Brand, Shock Relay | Define critical-hit interactions, bleed/chill/chain rules, boss resistance, and how each differs from existing D.O.T. or Explosive Rounds. |
 | Defense and retaliation | Guardian Charm, Blood Pact, Retaliation Thorns, Shield Capacitor, Mirror Shell, Shardstorm, Retaliation Core | Define damage/health costs, shield ownership, reflection eligibility, trigger cooldowns, and protection against retaliation loops. |
 | Economy | Black Market Pass, VIP Punchcard, Spoil Splitter | Specify offer access, discount stacking, payout timing, and interaction with Coupon, Interest, Lockbox, and loans. |
-| Movement and ground control | Time Dilation Boots, Sticky Tar Flask, Cleanse Step, Paint Converter, Phantom Dash | Specify movement/status behavior and ground-effect conversion. Phantom Dash depends on an approved dash mechanic and input flow. |
+| Movement and ground control | Time Dilation Boots, Sticky Tar Flask, Cleanse Step, Paint Converter, Phantom Dash | Specify movement, status and ground conversion rules. Distinguish Phantom Dash from the existing Dash and Slipstream. |
 | Companions and summon support | Threadweaver, Bulwark Golem, Mender Sprite, Ember Hound, Frost Raven, Pack Tactics | Define roles, capacity/equip rules, targeting, survival/revival, scaling, and save data alongside Eidolon. |
 
 `Props` also proposes **Ballistic Engine** (Piercing + Ricochet, with Shrapnel as a third piece), **Fortress Loop** (Carapace + Bone Plating, with Aegis), **Predator Economy** (Wanted + Radar, with Lockbox), and **Cold Circuit** (Frost Brand + Shock Relay, with D.O.T.). These named bonuses must not be inferred from the current online/full path labels.
@@ -377,7 +385,7 @@ These are required future checks for the desktop build, not tests executed as pa
 | PROP-A05 / P0 | Keep paint/spikes active while moving, pausing, reaching effect limits, and transitioning levels. | Correct damage/slow/lifetime, no repeated one-hit spike triggers, no unintended stationary spawning, and no stale collision/damage state. |
 | PROP-A06 / P0 | Take small and large hits with mixed shield reserves, including level-5 Bone Plating; let all reserves expire. | Correct absorption order and plating exception; Carapace falls by actual consumption; Aegis eligibility and wave damage match the remaining protection. |
 | PROP-A07 / P0 | Run Interest, Coupon, Lockbox, and all Loan tiers through grace, regular repayment, final repayment, and default. | Correct calculation order, actual price, debt/step updates, protected losses, and maximum-HP penalty; receipts match saved state. |
-| PROP-A08 / P0 | Cancel the post-shop picker, reopen, save/load, or retry near a settlement. | No duplicate interest, loan collections, bounty activations, or purchase effects; intended retry baseline is restored. |
+| PROP-A08 / P0 | Reopen, save/load or retry around shop settlement and the domain roll. | No duplicate interest, loan collections, bounty activations or purchase effects. Restore the intended retry baseline. |
 | PROP-A09 / P0 | Kill a wanted Bandit through player, turret, ground-effect, and companion damage; allow another window to expire. | Each supported kill path gives the intended bounty and stolen-coin return exactly once, clears the window correctly, and does not grant expired rewards. |
 | PROP-A10 / P0 | Enter successive levels with both turret types and Eidolon; use a crowded layout. | Counts/evolution persist, actors are not duplicated, stationary placement respects navigation, and placement failures preserve ownership. |
 | PROP-A11 / P1 | Compare shop, expanded details, pause summary, combat feedback, and saved state at representative resolutions. | Matching current/next values and resource labels; readable costs/penalties; path labels do not imply unimplemented bonuses. |
@@ -387,7 +395,7 @@ These are required future checks for the desktop build, not tests executed as pa
 
 Auto-Turrets and Stationary Turrets are present and retain their existing count, placement, targeting, and collision rules. They do not consume mobile-companion slots. Their visuals must remain distinct from enemies and their projectiles.
 
-Eidolon is the implemented mobile companion. Its shop/save identifier remains `evolving_skull`. The three-companion loadout is a design capacity, not evidence that three different companions are currently implemented. First purchase auto-equips Eidolon; duplicate purchases upgrade the same actor, up to level 6. Between levels, it can be stored or equipped.
+Eidolon uses the shop/save identifier `evolving_skull`. Its first purchase auto-equips it. Further purchases upgrade the same actor up to level 6. Between stages it can be stored or equipped. Sunwing and Tideveil have separate support effects (§6.2). These three items do not establish a general three-slot loadout.
 
 | Level | Form | Base max HP | Base shot damage | Shots per volley | Harvest cap | Unlock |
 | --- | --- | ---: | ---: | ---: | --- | --- |
@@ -418,17 +426,32 @@ Acceptance: exercise each evolution, full harvest caps, downing, storage, recons
 
 ### 8.1. Encounter scope and shared requirements
 
+Contact against a player uses the stage band below. A gold double crest marks a rolled elite, which takes precedence over light and normal tiers. Ravagers always use their own tier. Fire multiplies these values by 4/3 and rounds to the nearest whole HP before defenses. Boss damage rules remain separate. Body hits and hostile shots share a 0.6 s cooldown. Acid damage is calculated separately.
+
+| Attacker | 1–5 | 6–10 | 11–15 | 16–20 | 21–25 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fast or Splinterling | 5 | 6 | 7 | 8 | 9 |
+| Normal | 8 | 9 | 10 | 11 | 12 |
+| Elite | 11 | 12 | 13 | 14 | 15 |
+| Ravager | 14 | 16 | 18 | 20 | 22 |
+
+Ravagers first become eligible on Stage 4. Limit live Ravagers to one through Stage 15 and two afterward. Exclude them for the first ten seconds of boss fights. They enter with eligible waves, warn for 0.30 s and rush for 0.65 s. Stop spawning when the wave budget is exhausted.
+
+Ordinary ranged enemies lock their direction during a 0.25 s warning. A separate open chevron indicates the shot path. The crimson wake and ivory head use a 32 px sprite length independent of collision. Fog still dims distant threats.
+
 The runtime supports basic pursuers, fast/strong/tank variants, ranged/spitter attackers, explosive enemies, buffers, shielders, splitting enemies, charging Ravagers, special mist/corruption enemies, and Coin Bandits. Exact spawn eligibility and weights belong to the active threat tables, not to the existence of an enemy class alone.
 
-The two current boss types are **Memory Devourer** (`boss_mem`) and **Mistweaver** (`boss_mist`). The level-15 twin fight is a Memory Devourer encounter variant, not a third boss type. The final narrative boss, The Empty Crown, remains a proposal from README. The following details are a source-reviewed snapshot dated 2026-11-05; **Present** means there is an implementation path, while **Partial** identifies configured or incomplete behavior that must not be presented as a finished ability. No boss behavior or balance is changed by this document.
+**Desktop schedule · 章节与首领.** Stage numbers below start at 1. The runtime uses indices 0–24. Chapter progress follows the stage number, regardless of domain. Each row counts as one encounter for the proposed story.
 
-| Encounter | Current schedule and identity | Player challenge |
-| --- | --- | --- |
-| Memory Devourer | First scheduled boss at level 5; also the default boss on later five-level milestones without a special override. | Manage corrosive ground, close-range pressure, charges, and summoned enemies that can sustain the boss. |
-| Mistweaver | Level 10, using the zero-based schedule entry `9`. | Navigate reduced visibility, distinguish the boss from illusions, dodge radial shots, and manage mist hazards and repositioning. |
-| Twin Memory Devourers | Exclusive Mushroom Domain encounter at level 15, using schedule entry `14`. | Track two independent health pools and prepare for the surviving boss's full heal and enrage. |
+| Stages | Chapter | Landmark interaction | Scheduled encounter | Combat decision |
+| --- | --- | --- | --- | --- |
+| 1–5 | Sinking Archive · 沉没档案馆 | A seal blocks three ordinary shots. | 5 · Memory Devourer · 记忆吞噬者 (`boss_mem`) | Keep a route around acid and deny the boss its healing adds. |
+| 6–10 | Fractured Depths · 破碎深渊 | A violet prism fires after 0.45 s. | 10 · Mistweaver · 织雾者 (`boss_mist`) | Find the real target through fog, illusions and blinks. |
+| 11–15 | Vital Mycelium · 生息菌境 | Dew heals or releases slowing spores. | 15 · Twin Bosses of Memory · 记忆双生 (two linked `boss_mem`) | Manage two health pools of 5,500 each. The survivor heals and enrages. |
+| 16–20 | Neural Tides · 神经潮汐 | A pearl sweep can interrupt a dive. | 20 · Vesper · 利维坦 (`boss_tide`) | Read the head and body, then respond to the change of form at half health. |
+| 21–25 | Membrane Sanctum · 灵膜圣所 | Three petals clear nearby ordinary shots. | 25 · Archon of the Last Hour · 终时执政官 (`boss_archive`) | Find the gaps in the clock pattern while avoiding delayed strikes. |
 
-Boss spawning is requested in the first wave of a boss stage. Ordinary threat-budget spawning still surrounds the encounter; the boss is not proof of an otherwise empty arena. Spawn placement, population limits, and valid space must allow the scheduled boss to appear. Boss stages currently use the 60-second survival timer described in section 3. Neither mandatory boss defeat nor an immediate boss-kill exit is an approved campaign rule.
+The first wave requests the scheduled boss alongside ordinary threats. Verify placement in crowded layouts. Campaign survival and boss defeat are separate outcomes (§3). The detailed attack notes in §§8.2–8.4 retain the November review and later encounter updates. Verify tuning against the current build before acceptance.
 
 | ID | Requirement | Status / priority | Acceptance condition |
 | --- | --- | --- | --- |
@@ -439,7 +462,7 @@ Boss spawning is requested in the first wave of a boss stage. Ordinary threat-bu
 | EN-05 | Bandits communicate arrival, stealing/escape pressure, and bounty/recovery opportunities. | Present / P0 | Lockbox, Radar, Wanted Poster, death, and escape resolve consistently and display the outcome. |
 | EN-06 | Bosses provide readable health, phase changes, telegraphs, attacks, and twin enrage feedback. | Present/Partial / P0 | Boss attacks remain avoidable/readable; resolve the ability and UI gaps below, and preserve intended encounter rules on fresh entry and resume. |
 | EN-07 | Acid pools, hostile paint, fire effects, fog, wind hazards, slows, and damage-over-time distinguish hazards from cosmetic effects. | Present / P0 | Telegraph, collision, lifetime, and actual damage area agree; visual culling does not cancel gameplay. |
-| EN-08 | Define the final boss roster, unlock schedule, stage-clear rules, and rewards as a complete campaign. | Decision / P1 | Every planned stage has an approved objective, encounter definition, and reward/exit state. |
+| EN-08 | Run the five scheduled encounters in chapter order and preserve mode-specific clear rules. | Present / P1 | Stages 5, 10, 15, 20 and 25 match the table. Rewards require actual deaths. Stage settlement follows §3. |
 
 Each future enemy needs a role, unlock point, spawn cost, base/scaled stats, AI states, attacks, telegraphs, damage windows, collision size, rewards, animation set, sound cues, and save-state policy before implementation.
 
@@ -450,8 +473,9 @@ Each future enemy needs a role, unlock point, spawn cost, base/scaled stats, AI 
 | Attribute | Current source baseline |
 | --- | --- |
 | Class / save type | `MemoryDevourerBoss` / `boss_mem`. |
-| Maximum HP | `int(2000 × (1 + 0.15 × max(0, stage index − 1)))`, where stage index is zero-based. This yields 2,900 at level 5 and 5,900 per twin at level 15, before subsequent modifiers. The constant 2,000 is not the final level-5 HP. |
-| Contact attack | 60 before domain, buff, or enrage adjustments. Actual damage follows the shared player defense rules. |
+| Maximum HP | Stage 5 starts at 2,900. Stage 15 starts at 5,500 per twin, before shields and subsequent gains. |
+| Blast focus | Aim the center of Blast directly at a twin to prioritize it for three seconds from cast. Auto-fire falls back to ordinary targets outside weapon range, and the lock ends on death. The comet still strikes the selected location. |
+| Contact attack | The attack stat starts at 60. Player contact costs 18 HP before defenses, or 27 for linked twins and 36 for the solo boss in Fire. Enrage does not multiply player contact. |
 | Movement and body | Configured base speed 1.5 is cast to integer 1 by the constructor; later phases modify speed. Initial body size is 1.6 world cells, with a half-size radius. Speed values are internal movement parameters, not a promise of pixels per second. |
 | Entry and navigation | Initial spawn delay 0.6 s. The boss can crush blocking objects; spawn placement clears overlapping obstacles. Dash temporarily enables no-clip movement. These exceptions must remain distinct from ordinary navigation. |
 
@@ -476,13 +500,13 @@ Each future enemy needs a role, unlock point, spawn cost, base/scaled stats, AI 
 
 ### 8.3. Memory Devourer twin encounter
 
-Both twins use the same boss class and level scaling, receive their own domain modifiers, and are linked by a shared twin ID and partner reference. Their health pools remain independent. The desktop entrance frames both twins together. Stable I/II markers match their independent health bars. Resuming restores the pair or the surviving twin, including remaining HP, shield, rain thresholds and cooldowns. See [desktop verification](../docs/desktop-20261216.md).
+Both twins use the same boss class and level scaling, receive their own domain modifiers, and are linked by a shared twin ID and partner reference. Their health pools remain independent. The desktop entrance frames both twins together. Memory I and II open with acid at 0.75 and 3.25 seconds. Rushes alternate, leaving at least 0.35 seconds after a spit lands. One contour follows the exposed edges of each connected warning area, preserving gaps. Normal acid deals 15 HP per second inside, then 9 HP per second for one second after exit. Only the strongest overlapping pool counts. Stable I/II markers match their independent health bars. Resuming restores the pair or the surviving twin, including remaining HP, shield, rain thresholds and cooldowns. See [desktop verification](../docs/desktop-20261216.md).
 
-**Survivor enrage — Present:** When one linked boss dies and its partner is still alive, trigger the partner's enrage once. Restore that survivor to its current maximum HP, multiply contact attack by 1.35, add 1 to its speed at the transition, set its cooldown multiplier to 0.65, change its color, append `[ENRAGED]` to its name, and show `ENRAGE!`. The shared phase logic then forces phase 3 and uses an effective HP fraction of zero for rain/charge checks. Outstanding rain thresholds may therefore fire together even though the survivor has just healed to full. A dead partner must not be revived when both bosses die together.
+**Survivor enrage — Present:** When one linked boss dies and its partner is still alive, trigger the partner's enrage once. Restore that survivor to its current maximum HP, multiply the attack stat by 1.35 (contact damage uses the separate domain rule), add 1 to its speed at the transition, set its cooldown multiplier to 0.65, change its color, append `[ENRAGED]` to its name, and show `ENRAGE!`. The shared phase logic then forces phase 3 and uses an effective HP fraction of zero for rain/charge checks. Each outstanding rain threshold queues one 18-impact wave. Waves begin 1.25 seconds apart with 0.75 seconds of warning. The queue and active warning survive a reload. A dead partner must not be revived when both bosses die together.
 
 **BOSS-01 — P0, Required:** Treat enrage as one atomic encounter transition: one heal, one attack multiplier, one identity change, and one partner-death response. Preserve its guard across load/retry according to the chosen snapshot policy. Explain the full heal through visible feedback so it does not resemble lost player damage. Verify the actual post-transition speed and attack cadence against the sequencing gaps in section 8.2.
 
-**BOSS-02 — P1, Required:** Maintain stable left/right or top/bottom bar identity while both twins live, then transition clearly to the surviving boss's bar. The display must distinguish separate health pools from one shared pool and retain enrage information. Review simultaneous attack coverage, spawn separation, and traversable space on the approved Region 04 geometry.
+**BOSS-02 — P1, Required.** Keep bar identity stable while both twins live, then show the surviving boss and its enrage clearly. Review attack coverage, separation and escape space on the Vital Mycelium map.
 
 ### 8.4. Boss II — Mistweaver
 
@@ -517,11 +541,11 @@ Both twins use the same boss class and level scaling, receive their own domain m
 ### 8.5. Shared boss presentation, rewards, and persistence
 
 - **BOSS-04 — P0, Required:** Give each active attack a clear warning, dangerous interval, and recovery/expiry state. Render warnings in the same world position and footprint as their damage. Differentiate acid, mist, door hazards, and player paint; ground-network illumination must not look like an attack indicator. Preserve the established arena art and deterministic layout.
-- **BOSS-05 — P1, Required:** Show name, HP/max HP, shields, phase, and exceptional states such as enrage or teleport. Current single-boss bars hardcode threshold ticks at 70%/40%; Mistweaver requires its own 70%/35% thresholds. Damage feedback must distinguish shield absorption, evaded hits, boss healing, and true HP loss.
+- **BOSS-05 — P1, Required.** Show name, HP, shields, phase and exceptional states. Use encounter-specific thresholds, including Mistweaver’s 70% and 35% transitions. Distinguish absorption, evasion, healing and HP loss.
 - **BOSS-06 — P0, Required:** Preserve shared hazard semantics. Overlapping pool processing currently uses the strongest overlapping DPS and slow rather than summing every pool. Pool contact refreshes a 2-s lingering damage timer at 60% of the selected pool DPS and a short slow tail. Verify the subsequent damage path, fractional accumulation, and expiry when leaving a pool, pausing, or transitioning stages.
 - **BOSS-07 — P0, Required:** Apply vulnerability, player prop boss coefficients, allied targeting, shield overflow, and kill ownership consistently. Boss identity must survive reconstruction so boss-only rules continue to apply. Illusions and summoned adds must not accidentally receive boss rewards solely because they belong to a boss encounter.
 - **BOSS-08 — P0, Required:** Resolve boss death once across player shots, ground effects, skills, and companions. Current death paths include two healing pickups for a boss and ordinary coin/XP handling with boss-specific branches. The configured 24–36 boss-loot constants are not used by the inspected common coin-roll helper; do not promise guaranteed loot in that range. Approve exact reward amounts and verify every death route before claiming parity. No exclusive prop drop, path unlock, or narrative ending is established by these boss classes alone.
-- **BOSS-09 — P0, Required:** Define cleanup for body, health bars, summoned actors, active attacks, pending telegraphs, fog/lanterns, and twin references on death, timeout, retry, new run, and load. Decide explicitly whether existing hazards/adds survive a boss death; do not let different kill paths decide implicitly. Timer success and boss defeat must remain distinguishable in results until the stage-clear design is approved.
+- **BOSS-09 — P0, Required.** Specify cleanup of bodies, bars, summons, attacks, telegraphs, fog and twin links on death, timeout, retry and load. Record actual boss deaths before cleanup. Removing an actor at timeout cannot award a kill.
 - **BOSS-10 — P0, Required:** Audit boss save/retry fidelity. The current general enemy snapshot records basic enemy fields but does not explicitly capture the full boss state below. Required state includes boss class/type/name, health/shields, phase, cooldowns, active dash direction/timer, rain/sonar threshold cursor, charge/enrage guards, twin identity/link, clone/add ages, active projectiles and hazard payloads, fog/lantern state, and reward/death guards. Restore a consistent encounter or document a deliberate reset policy; neither ordinary enemy reconstruction nor value sanitization alone proves boss continuation.
 - **BOSS-11 — P1, Required:** Maintain an asset/feedback inventory for each boss: body and movement, spawn, attack startup, active attack, recovery, hit/shield response, healing, death, phase change, and unique state cues. Include Corruptlings, Mistlings, illusions, acid/mist pools, doors, rings, sonar, lanterns, and enrage. Mark existing fallback visuals and missing animation/audio explicitly; do not label every configured ability as having finished art.
 
@@ -531,7 +555,7 @@ These are future native-desktop acceptance checks, not tests performed for this 
 
 | ID / priority | Scenario | Pass condition |
 | --- | --- | --- |
-| BOSS-A01 / P0 | Enter levels 5, 10, and 15, plus a later ordinary boss milestone; repeat with a crowded spawn area. | Correct boss type/count and pre-modifier stats; no missing scheduled boss, duplicate encounter, overlapping blocked spawn, or invalid player placement. |
+| BOSS-A01 / P0 | Enter Stages 5, 10, 15, 20 and 25, then repeat with crowded spawns. | Correct type, count and initial health. No missing, duplicated or obstructed guardian or invalid player placement. |
 | BOSS-A02 / P0 | Cross Memory Devourer's 70%, 40%, and 10% boundaries, then heal across a boundary. | Phase and actual attack cadence follow the approved rules; shared cooldown/speed writes do not contradict the specification; threshold attacks execute the intended number of times. |
 | BOSS-A03 / P0 | Observe spit, dash, rain, summons, Corruptling deaths, and fusion around obstacles. | Warnings match damage geometry; dash respects intended movement exceptions and bounds; expired/dead adds cannot heal or trigger damage repeatedly. |
 | BOSS-A04 / P0 | Kill either twin first; deal simultaneous lethal damage; save/reload after enrage. | One survivor transition where applicable, no resurrection of a dead partner, no repeated heal/multiplier, correct two-bar to one-bar transition, and no duplicate rewards. |
@@ -539,14 +563,26 @@ These are future native-desktop acceptance checks, not tests performed for this 
 | BOSS-A06 / P0 | Run full radial volleys, blade strips, blinks, and hit-response teleports in open and blocked terrain. | Intended shot count/timing/damage, readable dodge space, valid teleport destinations, consistent hit rejection, and no unexplained invulnerability. |
 | BOSS-A07 / P0 | Spawn/kill illusions and Mistlings with each supported damage source; fill nearby clone spawn cells. | Clone generation terminates safely, add death effects occur once, healing follows living/consumed state, and adds do not generate boss rewards. |
 | BOSS-A08 / P0 | Start, end, retry, and resume Mistweaver's fog encounter; destroy lanterns. | Intended lantern count, matching reveal/collision state, readable hazards, and complete fog cleanup without altering the approved environment baseline. |
-| BOSS-A09 / P0 | Compare near/far damage, shields, vulnerability, D.O.T., explosions, turrets, and Eidolon against both bosses. | Correct source-specific rules and feedback; no accidental bypass of boss modifiers or inconsistent distance origins after those rules are approved. |
+| BOSS-A09 / P0 | Compare near/far damage, shields, vulnerability, D.O.T., explosions, turrets, and Eidolon across all five encounters. | Correct source-specific rules and feedback; no accidental bypass of boss modifiers or inconsistent distance origins after those rules are approved. |
 | BOSS-A10 / P0 | Kill a boss or let the survival timer expire while hazards, summons, and rewards are pending. | Correct result under current survival rules, one reward settlement for each actual death, defined cleanup, and no implicit campaign unlock or ending. |
 | BOSS-A11 / P0 | Save/resume during dash windup, a volley, a phase threshold, enrage, or fog; compare with retry/new run. | Encounter identity and required state follow the documented persistence policy without free heals, skipped attacks, duplicate drops, or lost twin links. |
-| BOSS-A12 / P1 | Observe each full attack cycle and phase in the native Region 04 scene with a dense player build. | Readable boss/clone identity, safe areas, health bars, and sound cues; acceptable performance under the agreed desktop target; actual rendered review rather than source checks alone. |
+| BOSS-A12 / P1 | Observe each attack cycle and phase in its native chapter with a dense build. | Readable actors, safe areas, health bars and audio cues at the agreed performance target. |
+| BOSS-A13 / P0 | Hit Leviathan across multiple segments, a dive and the half-health transition. | One hit per projectile against valid parts. A change of form cannot trigger a defeat. |
+| BOSS-A14 / P0 | Reach the second half of Archon’s fight. Compare a kill, timeout and death with a resumed attempt. | Strike warnings preserve escape routes. Only a successful Stage 25 opens Endless. |
 
-## 9. Region 04 environment and asset requirements
+### 8.7. Stage 20 · Vesper / 利维坦
 
-Fractured Depths is a continuous cracked-stone combat platform suspended above a violet neural abyss. Root-bound walls, hanging cliff fibers, branching ground illumination, distant formations, and sparse lilac growth form the current visual foundation. See [Props](Props) for the full map description.
+**Present.** Vesper starts at 14,100 HP as the Tide Serpent and becomes the Abyssal Leviathan at half health. Both forms are one guardian. Read the bite, jet, vortex and sweeping blade through their windups. Direct projectile hits on the exposed head deal 1.5× damage and body or tail hits deal 0.75×. A piercing shot can hit this guardian once. Dive and transformation windows protect it. The standalone untimed duel is a separate test mode.
+
+### 8.8. Stage 25 · Archon / 终时执政官
+
+**Present.** Archon starts at 18,200 HP. Radial volleys leave two opposing lanes open. Delayed strikes avoid those lanes. At half health the cadence increases and a strike can target the player outside them. Stage 25 follows the campaign timer.
+
+**Proposed encounter revision.** Disabling both hands would bring Archon down and expose a vulnerable core. Depleting the core would kill the boss. A later phase could cut away parts of the arena to restrict movement. Phase timing, remaining safe space and retry restoration need review. This proposal does not change the current encounter or introduce a sixth boss.
+
+## 9. Chapter environments and preserved assets
+
+Stage number selects one of five environments (§8.1). The independent gameplay domain controls modifiers and network color (§5 and ENV-03). The A1–A8 inventory below documents the preserved **Fractured Depths** baseline, historically called Region 04. It describes the cracked-stone platform above the violet abyss. See [Props](Props) for that design’s original details.
 
 | Asset group | Required role | Current boundary |
 | --- | --- | --- |
@@ -588,7 +624,7 @@ Additional regions remain deferred until each region's art and asset set are fin
 - **UI-02 — P0, Required:** Use text, shape, and icons alongside color for enemy warnings, prop paths, cooldown readiness, and downed states.
 - **UI-03 — P1, Required:** Provide accessible text contrast, readable font sizes, predictable focus, and clear selection/disabled states. Audit keyboard access to critical menu actions.
 - **UI-04 — P1, Decision:** Specify reduced flashes, reduced screen motion, text scaling, and other accessibility settings to include in the desktop release. These are not established current options.
-- **UI-05 — P1, Decision:** Select supported languages and a text-storage/localization strategy. Existing mixed-language source comments do not establish multilingual player-facing support.
+- **UI-05 — P1, Required.** Preserve existing English and Simplified Chinese UI support. Check chapter names, encounter names, result labels and future skippable subtitles in both languages, including rebound inputs.
 
 Acceptance: a first-time player can start, understand the timer objective, move, use both skills, choose an upgrade, purchase an item, pause, and resume without external explanation. Validate instructions with the actual behavior, not solely by reviewing their wording.
 
@@ -618,22 +654,99 @@ Desktop persistence uses JSON with atomic replacement. The source includes progr
 | SAVE-06 | Export the current save with a useful filename and reported destination. | Present / P1 | Exported content represents current progress and can be inspected; import UI is a separate decision. |
 | SAVE-07 | Define autosave/checkpoint timing, visible save feedback, and write-failure handling. | Required / P0 | The player knows the practical resume point; failed writes do not silently appear successful. |
 
-Keep save identifiers stable. Renaming a display label must not change legacy keys. A data migration must be specified before introducing incompatible fields or removing a saved feature. No cloud save, multiple-slot UI, or permanent account progression is assumed.
+Keep save identifiers stable. Renaming a display label must preserve legacy keys. Specify a migration before introducing incompatible fields. No cloud save, multiple-slot UI or permanent account progression is assumed.
 
-## 13. Narrative, endings, and deferred content
+**SAVE-08 · Proposed.** A campaign story record would need to distinguish individual guardian defeats from stage survival and preserve pending scenes across Continue. The current Endless flag and stage index cannot reconstruct those outcomes. See [§13.5](#story-save) before changing the save format.
 
-The following are retained as a backlog, not implemented release claims. Each must pass concept review and receive an implementation/asset specification before entering a milestone.
+<a id="13-story"></a>
+
+## 13. Writer’s story and endings · 作家的故事与结局
+
+**Story direction · 已讨论的方向** — 作家笔下的怪物进入了他的记忆。每场首领战结束后，镜头回到他的现实生活。五战全胜通向康复，存活到最后却未能全胜则延缓遗忘。第三条时间线待定。
+
+**Production status · 制作状态** — 桌面版已实现第 3 节的战役流程。以下序章、战后 CG、剧情存档和结局均未实装。 签名、家人、对白和镜头均为提案。剧本定稿和中英本地化另行确认。
+
+### 13.1. Prologue · 最后一场签售会
+
+**序章设定。** 一位享誉盛名的作家在最后一本书的签售会上宣布退休。两年后，镜头切到医院，他被确诊患有阿尔茨海默病。玩家以治疗代理的身份进入他的大脑。
+
+**开场分镜提案。** 最后一位读者把一本翻旧了的海洋小说推过来，书签正夹在画着利维坦的那一页。作家翻到扉页，一边问对方的名字，一边熟练地签下自己的名字。快门声停了。两年后，医院里，同一只手握着笔。医生把表格往他面前挪了一点。他看着签名栏，迟迟写不出第一笔。笔尖洇开的一点墨，接入第一章的神经网络。
+
+**脑内世界。** 他记得小说里的海，却渐渐想不起自己曾坐在谁身边，写下那片海。现实经历和虚构情节混在一起，书里的角色、地方和危险开始占据同一段记忆。利维坦来自他写过的海洋故事。战斗结束后，那条龙依然可以留在书里。玩家想帮他找回的是“这个故事是我写的，我还记得最先把它读给了谁”。
+
+**写作约束（提案）。** 每位首领都要能追溯到一本书中的片段，以及一段他与他人共同经历的往事。先让玩家在现实中接触到线索，再让它在脑内出现。序章里的书签可以在第四章被家人取下，翻回那一页。玩家由此认出利维坦，无需另加一段解释它来历的旁白。
+
+### 13.2. Chapter scenes · 五章战后短片（CG）
+
+**STORY-01 · Proposed.** 每章围绕一个具体问题。战斗结束后回到同一个现实场景，让一句话或一个动作随战果改变。五章从记得作品，走到认出自己。每行是同一场戏的三种演法，单次结算只播放其中一种。“存活但未击败”对应的暂时维持是为现有计时通关规则补充的提案。
+
+| 关卡与记忆 | 击败首领并存活 · Recovered | 存活但未击败 · Held | 战败 · Setback |
+| --- | --- | --- | --- |
+| **05 沉没档案馆** · 他还记得第一本书吗？记忆吞噬者正在吃掉开头。 | 家人翻开一本旧书。他没看书页就念出了第一句。 | 他认得封面，等家人读出开头才跟着念了几个字。 | 他把书递回去，问“这是谁写的？” |
+| **10 破碎深渊** · 他还认得来读书的人吗？织雾者让熟悉的声音找错了面孔。 | 门还没打开，他听见脚步就叫出了家人的名字。 | 他往旁边挪了挪，给来人让座，却叫不出名字。 | 他客气地问来人是不是也在排队等签名。 |
+| **15 生息菌境** · 他还分得清两段往事吗？记忆双生把第一次投稿和最后一次签售叠在一起。 | 他从两张旧照片里挑出投稿那张，说“这时候还没人肯出我的书。” | 两张他都认得，先后顺序却要看背面的日期。 | 他指着退休签售的照片，担心稿子又被退了回来。 |
+| **20 神经潮汐** · 他还记得利维坦从何而来吗？ | 家人故意念错一句。他笑着纠正“它是在等船回来。”停了一下又说“你小时候，总要我再念一遍。” | 他接得上利维坦的名字，却想不起曾把这个故事读给谁听。 | 他听到海浪的段落，伸手合上书，问“船上的人回来了吗？” |
+| **25 灵膜圣所** · 他能把故事和署名连起来吗？终时执政官守住最后一刻。 | 他在扉页上独自签下全名。 | 他照着旧签名，一笔一笔地临摹。 | 他把笔推到家人面前，低声问“这里该写谁的名字？” |
+
+**第 25 关的短片只交代当下，尾声才交代余生。** 例如，玩家在第 15 关只击败了双生中的一位，最后击败了执政官。作家此刻能独立签名，但五章合计只恢复了四段记忆，仍进入普通线。这样既保留最后一战的意义，也让早先的选择有后果。
+
+### 13.3. Encounter settlement · 战果与过场
+
+**STORY-02 · Proposed.** Explain both goals before the first guardian. Suggested prompt — “撑到倒计时结束即可过关。击败首领并活下来，帮他找回这段记忆。” Keep the timer visible. Resolve the actual combat result first. Use the same rules on fresh entry and Continue.
+
+| Final campaign result | Scene and credit | Next destination |
+| --- | --- | --- |
+| Clear with all required guardians defeated in this attempt | Recovered · 该章记忆恢复. Record one chapter victory. | Stages 5, 10, 15 and 20 return to the regular result and shop. Stage 25 continues to the epilogue and final choices. |
+| Clear with at least one required guardian alive | Held · 暂时维持. Record a clear with no chapter victory. | Same progression and shop rules as any clear. |
+| Failed guardian attempt, including death after a kill but before the clear | Setback · 症状加重. Show the failed attempt without committing a chapter clear. | Existing failure flow with Retry or Home. |
+| Ordinary stage, pause, manual restart, Home or quit without a battle result | No guardian scene and no new story credit. | Follow §3 and §12. |
+
+**STORY-03 · Proposed.** Count confirmed deaths of the scheduled guardians in this attempt, including valid ally kills. Stage 15 requires both twins and grants one victory. Mistweaver’s illusions, summoned enemies, dives, transformations, an interrupted attack, despawning and cleanup never count. A missing spawn or missing history is an unknown result requiring recovery. Never infer victory from an empty arena.
+
+### 13.4. Endings · 三条时间线
+
+| Route | Campaign condition | Narrative payoff |
+| --- | --- | --- |
+| **完美线 · Recovery** | Survive Stage 25 with victories in all five encounters, including both twins. | 在游戏的虚构世界里，他的症状逐渐好转，最终康复。镜头提案沿用开场的书桌。这一次，他写完署名，又在一张空白稿纸上写下新故事的第一句。 |
+| **普通线 · More Time** | Survive Stage 25 with zero to four victories and a known result for every chapter. | 病情得到延缓，他和家人多了一段能一起读书的时间。多年后，他最终忘记了一切。家人再次读起海上的故事。他听得入神，问“后来呢？” |
+| **第三条时间线 · Open** | Trigger, point of no return and interaction with Retry remain undecided. | 保留第三条线的位置。单次战败先表现为症状恶化。是否会走向独立终局、何时触发、最后一幕是什么，均待确认。 |
+
+**STORY-04 · Proposed.** Resolve the epilogue once after the final chapter scene and before Endless gameplay. Use the five chapter results from this campaign only. Neither money, build, domain nor Endless score changes the outcome. Earlier README labels such as *Silent Collapse* and *The Empty Crown* remain historical ideas. The current last encounter is Archon.
+
+<a id="story-save"></a>
+
+### 13.5. Retry, Continue and presentation · 重试、续玩与播放
+
+| ID | Proposed requirement | Decision or risk |
+| --- | --- | --- |
+| STORY-05 | On a successful chapter, save its outcome, pending scene and next destination together with settlement. Keep actual guardian deaths in a mid-stage snapshot. Resume pending playback before the next shop or Endless. | Today Stage 25 sets the Endless flag before the result menu. A future save must also preserve any pending epilogue. Skip or replay must never repeat rewards. |
+| STORY-06 | Retry starts a new attempt. Retain earlier committed chapters. A failed attempt can show a setback without granting a victory. On a successful-stage retry, replace that stage’s result at most once per new clear. | Decide whether earlier failures prevent Recovery and whether a Stage 25 retry may revise a previously viewed ending. Never count two victories for one chapter. |
+| STORY-07 | New Run clears run-specific story history. Practice jumps, the isolated trial and Endless cannot generate or rewrite campaign credit. | Keep saves without story records playable. Mark missing outcomes unknown until migration or a fallback has been approved. |
+| STORY-08 | Offer skip and localized subtitles for the prologue, chapter scenes and epilogue. Freeze combat during playback. Skip leads to the same destination with the same recorded outcome. | The failure path can clear the active save. A setback must play from the attempt result without restoring a dead run. Permanent replay access remains open. |
+
+### 13.6. Narrative acceptance · 剧情验收用例
+
+| Test | Expected result once implemented |
+| --- | --- |
+| NAR-01 · Clear all five encounters with both twins dead. Repeat with one twin alive at timeout. | First run earns 5/5 and Recovery. Second earns 4/5 and More Time, even if Archon dies. |
+| NAR-02 · Survive every guardian stage without a kill. | Five Held scenes, 0/5 and More Time. The campaign and Endless remain accessible. |
+| NAR-03 · Kill the guardian early, then die before timeout. Retry and survive. | Setback, no first-attempt credit. Resolve the retry from its own evidence. No duplicate victory, currency or shop. |
+| NAR-04 · Save after the first twin dies, during Leviathan’s transformation and after Stage 25 settlement. | Preserve the surviving twin, award no transformation kill and finish any pending scene before Endless. |
+| NAR-05 · Skip every scene, replay a practice encounter, then enter Endless. | Story outcome matches uninterrupted campaign play. No practice or Endless credit. |
+| NAR-06 · Death and timeout occur on the same update, on fresh and resumed runs. | Resolve one identical combat outcome before selecting a scene. Confirm precedence before implementation. |
+| NAR-07 · Load a pre-story save at Stage 25. | Continue remains available. Unknown history cannot silently produce either a perfect record or five losses. |
+
+### 13.7. Other deferred content
 
 | Area | Deferred features from existing notes | Dependency |
 | --- | --- | --- |
-| Narrative endings | Remission, Stabilization, Silent Collapse, intermediate-collapse vignettes, The Empty Crown final encounter. | Approved campaign structure, boss-clear rules, path conditions, scripts, art/audio, and result routing. |
 | Build-path progression | Higher-tier path unlocks, complete-path rewards, multi-path combinations. | One consistent path taxonomy and explicit thresholds/rewards; current props alone do not prove unlock logic exists. |
 | Offense/status/crit | Bleeding Edge, Explosive Crits, Razor Focus, Frost Brand, Shock Relay. | Unique roles, proc rules, balance, feedback, and persistence. |
 | Defense | Guardian Charm, Blood Pact, Retaliation Thorns, Shield Capacitor, Mirror Shell, Shardstorm, Retaliation Core. | Shield/damage order, caps, anti-loop rules, and clear risk/reward. |
 | Economy | Black Market Pass, VIP Punchcard, Spoil Splitter. | Transaction order, payout limits, non-recursive reward generation, and shop UI. |
-| Movement/control/paint | Time Dilation Boots, Sticky Tar Flask, Cleanse Step, Paint Converter; Phantom Dash only if a dash mechanic is approved. | Distinct gameplay roles and ground-effect/readability budgets. Teleport does not establish a dash feature. |
+| Movement/control/paint | Time Dilation Boots, Sticky Tar Flask, Cleanse Step, Paint Converter and Phantom Dash. | Specify interactions with the existing Dash, Slipstream and ground effects. |
 | Additional companions | Threadweaver, Bulwark Golem, Mender Sprite, Ember Hound, Frost Raven, Pack Tactics. | Individual design review, supernatural art, evolution progression, roster/loadout UI, and summon interaction rules. |
-| Additional regions | Future environments after Region 04. | Finalized art and production assets before restoring region descriptions to active scope. |
+| Additional regions | Environments beyond the five current chapters. | Separate approval of gameplay, narrative role and assets. |
 
 Threadweaver's mechanical appearance was rejected and its design is deferred. Do not treat that historical draft as approved art. Other summon drafts likewise require distinct tactical roles and their own approved forms; they must not simply duplicate Eidolon's attacks under new colors.
 
@@ -664,10 +777,10 @@ This PRD was prepared by reading source and existing documentation. No game, bui
 
 | Gate | Required evidence |
 | --- | --- |
-| Full player journey | Desktop launch → new run → skills → level-up → result → shop → next stage → save → quit → continue; also pause/home/retry/failure paths. |
+| Full player journey | New Run → combat → level-up → clear → shop → domain roll → Continue. Test failure and retry, Stage 25 → Home → Continue, Stage 25 retry and the first two Endless rounds. |
 | Combat correctness | Direct/projectile/area/DoT/summon damage, shields, wall hits, status expiry, critical hits, single death/reward resolution, and proc-chain bounds. |
 | Progression/economy | Purchase/cap/discount/lock/reroll cases, XP choices, pickup limits, debt/interest/bounty settlement, and no re-entry/retry duplication. |
-| Encounters | Representative enemy families, Bandit theft/escape/death, boss phases, twin enrage, telegraphs, hazards, and their save/resume rules. |
+| Encounters | All five scheduled fights, twin enrage, Leviathan transformation, Archon lanes, Bandit outcomes, hazards and resume. Apply §13.6 only when story work enters production. |
 | Summons | All Eidolon levels, harvest caps/lifetime, storage/downing/reconstruction, beam, moving-viewport Procession, and turret placement/targeting. |
 | Environment | Actual center/edge scenes, multiple seeds, camera movement, tall-wall occlusion, destruction, save/resume alignment, and a complete asynchronous breathing cycle. |
 | UI/accessibility | Supported resolutions/scales, readable text/contrast, icons plus color, bindings, targeting instructions, disabled states, and menu accessibility. |
@@ -689,19 +802,19 @@ Suggested product measures for future playtests: first-run instruction comprehen
 | M1 — Reliable playable baseline | Core loop, combat, current catalog, Eidolon/turrets, economy, menus, and saves. | P0 correctness and persistence gates pass with the current art preserved. |
 | M2 — Region 04 acceptance | Only specifically requested refinements to the selected environment baseline. | Actual desktop visual review, full breathing cycle, world alignment, and accepted art/assets. |
 | M3 — Desktop release readiness | Onboarding, UI/accessibility polish, audio completeness, performance, distribution, and release documentation. | Approved platform targets and release acceptance matrix satisfied. |
-| M4 — Content expansion | Approved new props, companions, campaign/endings, then additional finalized regional asset sets. | Each addition has explicit scope, assets, balance, persistence, and acceptance evidence. |
+| M4 — Content expansion | Approved story scenes, endings, props, companions or further chapters. | Each addition has explicit scope, assets, balance, persistence and acceptance evidence. |
 
-No delivery dates, staffing assumptions, paid services, or implementation commitments are established by this document. Narrative/campaign work can be scheduled earlier if the user makes a finite campaign part of the next release.
+This document sets no delivery dates or production commitments. The campaign and Endless are playable. Scheduling the story layer requires decisions on retries, the third route and older saves.
 
 ## 17. Open decisions and known documentation gaps
 
 | Decision/gap | Why it matters | Current handling |
 | --- | --- | --- |
-| Final game name and narrative terminology | Title, logo, menus, credits, and distribution must agree. | Keep project name NeuroSurivor; record the three existing name variants. |
-| Campaign endpoint and boss-clear conditions | Current timer survival differs from README's boss-defeat narrative. | Preserve runtime behavior; treat campaign/endings as unfinished design. |
-| Failure retry versus fresh-run rules | Retry currently exists alongside a roguelike premise. | Document/test baseline restoration; decide intended release behavior. |
-| Domain-selection UI | `Props` proposes a die; current shop picker uses hidden cards. | No redesign implied by this PRD. |
-| Region art versus gameplay modifiers | Only Region 04 is active art scope, while existing modifier IDs remain. | Preserve compatibility and palette decisions; add no other region descriptions. |
+| Release title | Studio and desktop spellings differ. | Preserve the existing title until the naming review (§1.6). |
+| Third story route | Two outcomes have conditions. A failed attempt currently allows retry. | Keep the third route open. Do not turn a single death into an ending. |
+| Retry and finality | Stage 25 can be retried after success. | Decide whether failures affect the perfect route and when an ending becomes final (§13.5). |
+| Legacy saves and last-frame conflicts | Missing guardian history or a simultaneous death and timeout can change the ending. | Approve migration and precedence after comparing fresh and resumed runs. |
+| Story production | The premise is defined. Scene details, dialogue, length and localization remain drafts. | Review one complete chapter with all three outcomes before producing the rest. |
 | Prop balance conflicts | Some `Props` rows differ from catalog/settlement code, including Shady Loan and Wanted Poster. | Current source describes current behavior; reconcile exact values before final balance approval. |
 | Path taxonomy and unlock rewards | README protocol names and `Props` path tags are not a complete implemented unlock system. | Use existing item behavior; defer new progression gates until specified. |
 | Snapshot fidelity | General snapshots do not visibly enumerate every boss, hazard, projectile, and skill field. | Require a field-level persistence audit before claiming exact combat resume. |
@@ -722,10 +835,14 @@ No delivery dates, staffing assumptions, paid services, or implementation commit
 | [Enemy core](../zgame/enemy_core.py), [bosses](../zgame/enemy_subclasses.py), [hazards](../zgame/hazards.py) | Enemy roles, boss mechanics, and hazard foundations. |
 | [Player projectiles](../zgame/player_projectiles.py), [game state](../zgame/game_state.py), [paint](../zgame/paint.py) | Combat effects, status/ground systems, and state integration. |
 | [Player/entity core](../zgame/entity_core.py) | Bone Plating regeneration and level-entry reset behavior. |
-| [Shop catalog](../zgame/shop_support.py), [shop UI](../zgame/shop_ui.py) | Present purchasable roster, caps, offers, locks, rerolls, and domain picker. |
+| [Shop catalog](../zgame/shop_support.py), [shop UI](../zgame/shop_ui.py), [domain die](../zgame/domain_die.py) | Item IDs, caps, offers, settlement and automatic domain roll. |
 | [Summons](../zgame/summons.py), [summon VFX](../zgame/summon_vfx.py), [turrets](../zgame/turrets.py) | Allied actors, current Eidolon balance, abilities, persistence, and presentation. |
 | [Menu flow](../zgame/menu_flow.py), [screens](../zgame/screens.py), [persistence](../zgame/persistence.py) | User journey, settings, results, saves, and export. |
 | [Audio runtime](../zgame/audio_runtime.py), [asset paths](../zgame/paths.py), [requirements](../requirements.txt) | Playback, resource resolution, and dependency foundations. |
-| [Environment assets](../assets/sprites/environment/README.md), [desktop shimmer report](../docs/region04-desktop-shimmer-validation.md) | Asset inventory, selected environment behavior, historical visuals and performance limits. |
+| [Environment assets](../assets/sprites/environment/README.md), [desktop shimmer report](../docs/region04-desktop-shimmer-validation.md) | Preserved baseline, historical visuals and performance limits. |
+| [Chapters](../zgame/chapters.py), [landmarks](../zgame/landmarks.py), [localized names](../zgame/locale_ui.py), [studio handbook](../studio/PROJECT_STATUS.md) | Chapter order, localized labels, landmarks and current desktop decisions. |
+| [Guardians](../zgame/sovereigns.py), [Dash](../zgame/resonance.py), [Vesper](../zgame/vesper.py), [desktop handoff](../docs/next-session.md) | Stage 20 and 25, collision rules, controls and trial scope. |
+| [Endless](../zgame/endless.py), [practice](../zgame/dev_panel.py) | Mode boundaries and progression. |
+| Creative direction · 2026-12-31 | Writer, retirement, diagnosis, fictional origins, post-boss scenes and two defined routes. Scene examples and unresolved rules are marked separately in §13. |
 
 Update this PRD when an approved decision changes scope or a feature's state. A feature moves from Present/Partial to accepted only with relevant functional evidence and, for art, actual desktop visual review. Keep detailed tuning in the maintained feature specification/source rather than duplicating conflicting formulas across documents.
